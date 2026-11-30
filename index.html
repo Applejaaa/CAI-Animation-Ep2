@@ -1,0 +1,3546 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ระบบบทเรียนออนไลน์ รายวิชา สร้างสรรค์สื่อ Animation | โรงเรียนพระบางวิทยา</title>
+
+  <!-- Google Fonts: Prompt (Thai + Latin) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Prompt', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              primary: '#6D28D9',
+              primaryHover: '#5B21B6',
+              accent: '#8B5CF6',
+              light: '#F3E8FF',
+              bg: '#F8FAFC',
+              header: '#18181B',
+              footer: '#0A0A0A',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- html2canvas & jsPDF for Thai-safe PDF Certificate -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <style>
+    body {
+      font-family: 'Prompt', sans-serif;
+      background-color: #F8FAFC;
+      color: #1E293B;
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #8B5CF6;
+    }
+    .cert-frame {
+      background: linear-gradient(135deg, #ffffff 0%, #faf5ff 50%, #ffffff 100%);
+      position: relative;
+    }
+    .cert-gold-line {
+      background: linear-gradient(90deg, #D97706, #F59E0B, #FDE68A, #F59E0B, #D97706);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.28s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#F8FAFC] text-slate-800 antialiased selection:bg-[#8B5CF6]/20 selection:text-[#6D28D9]">
+
+  <!-- ==================== GLOBAL HEADER ==================== -->
+  <header id="app-header" class="bg-[#18181B] text-white sticky top-0 z-40 shadow-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <!-- Brand / School Info -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#6D28D9] to-[#8B5CF6] flex items-center justify-center shrink-0 shadow-lg shadow-purple-900/40">
+            <i data-lucide="clapperboard" class="w-5 h-5 text-white"></i>
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-sm sm:text-base font-bold tracking-tight text-white truncate">
+              สร้างสรรค์สื่อ Animation
+            </h1>
+            <p class="text-[11px] sm:text-xs text-zinc-400 truncate">
+              โรงเรียนพระบางวิทยา • สพม.นครสวรรค์
+            </p>
+          </div>
+        </div>
+
+        <!-- Right User Status / Actions -->
+        <div id="header-user-area" class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <span class="hidden sm:inline-flex items-center gap-1.5 text-xs bg-white/10 text-purple-200 px-3 py-1.5 rounded-full border border-white/10">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#8B5CF6]"></i>
+            กลุ่มสาระฯ วิทยาศาสตร์และเทคโนโลยี
+          </span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+  <main id="app-main" class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <div class="flex flex-col items-center justify-center py-24 text-slate-500">
+      <div class="w-10 h-10 border-4 border-[#8B5CF6]/30 border-t-[#6D28D9] rounded-full animate-spin mb-3"></div>
+      <p class="text-sm font-medium">กำลังเตรียมระบบบทเรียนออนไลน์...</p>
+    </div>
+  </main>
+
+  <!-- ==================== GLOBAL FOOTER ==================== -->
+  <footer class="bg-[#0A0A0A] text-zinc-400 border-t border-white/10 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
+        <div>
+          <p class="text-sm font-semibold text-white">โรงเรียนพระบางวิทยา</p>
+          <p class="text-xs text-zinc-400 mt-0.5">
+            สำนักงานเขตพื้นที่การศึกษามัธยมศึกษานครสวรรค์ • กลุ่มสาระการเรียนรู้วิทยาศาสตร์และเทคโนโลยี
+          </p>
+        </div>
+        <div class="flex flex-col md:items-end gap-1">
+          <p class="text-xs text-purple-300 font-medium">
+            @2026 พัฒนาระบบโดย ครูหทัยชนก ตระกูลจำลอง
+          </p>
+          <p id="storage-status-badge" class="text-[11px] text-zinc-400 flex items-center justify-center md:justify-end gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-amber-400 inline-block"></span>
+            โหมดในเครื่อง (localStorage) • ตั้งค่าเชื่อมต่อ Google Sheets ได้ในหน้า Admin
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-[calc(100%-2.5rem)] pointer-events-none"></div>
+
+  <!-- ==================== CUSTOM MODAL OVERLAY ==================== -->
+  <div id="modal-overlay" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div id="modal-box" class="bg-white rounded-2xl shadow-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto border border-slate-200 animate-fade-in"></div>
+  </div>
+
+  <!-- ==================== HIDDEN OFF-SCREEN CERTIFICATE FOR CLEAN A4 PDF EXPORT ==================== -->
+  <div id="pdf-render-sandbox" style="position: fixed; left: -9999px; top: 0; width: 1123px; height: 794px; pointer-events: none; z-index: -1;"></div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    // =========================================================================
+    // 1. SCHOOL & SYSTEM METADATA
+    // =========================================================================
+    const CONFIG = {
+      schoolName: "โรงเรียนพระบางวิทยา",
+      affiliation: "สำนักงานเขตพื้นที่การศึกษามัธยมศึกษานครสวรรค์",
+      subjectGroup: "กลุ่มสาระการเรียนรู้วิทยาศาสตร์และเทคโนโลยี",
+      courseName: "สร้างสรรค์สื่อ Animation",
+      teacherName: "ครูหทัยชนก ตระกูลจำลอง",
+      footerText: "@2026 พัฒนาระบบโดย ครูหทัยชนก ตระกูลจำลอง",
+      passingScore: 16, // 80% of 20
+      totalQuestions: 20,
+      classrooms: ["ม.3/1", "ม.3/2", "ม.3/3"],
+      adminUser: "admin",
+      adminPass: "apple007",
+      // วาง URL ของ Google Apps Script Web App (ลงท้ายด้วย /exec) ด้านล่างนี้ เพื่อเชื่อมต่ออัตโนมัติทุกเครื่อง
+      googleSheetApiUrl: "https://script.google.com/macros/s/AKfycbxN_AWfPTbq-FTJBoirZr3D7caOCXe34EyrhO0XXq3uR7NFLRBAbaylADm-NnpdJhUM/exec",
+    };
+
+    const LOCAL_KEYS = {
+      students: "pbw_animation_lms_students_v2",
+      lessons: "pbw_animation_lms_lessons_v2",
+      apiUrl: "pbw_animation_lms_gsheet_url_v1",
+    };
+
+    // =========================================================================
+    // 2. QUESTION BANK (20 MEDIUM-DIFFICULTY QUESTIONS WITH STRONG DISTRACTORS)
+    // =========================================================================
+    const QUESTION_BANK = [
+      // --- หมวดที่ 1: องค์ประกอบศิลป์ดิจิทัล (ข้อ 1-5) ---
+      {
+        id: "q1",
+        topic: "องค์ประกอบศิลป์ดิจิทัล",
+        question: "ตามหลัก 'กฎสามส่วน' (Rule of Thirds) ตำแหน่งใดในเฟรมภาพที่เหมาะแก่การวางจุดเด่น (Focal Point) ของตัวละครแอนิเมชันมากที่สุด?",
+        options: [
+          "บริเวณจุดตัดของเส้นแบ่งแนวตั้งและแนวนอนทั้ง 4 จุด",
+          "บริเวณขอบสุดด้านล่างซ้ายของภาพเพื่อให้ตัวละครดูมีขนาดเล็ก",
+          "กึ่งกลางภาพพอดีในทุกฉากเพื่อไม่ให้ผู้ชมสับสนทิศทาง",
+          "มุมขวาบนสุดติดขอบเฟรมเพื่อให้เหลือพื้นที่ว่างด้านล่างทั้งหมด"
+        ],
+        answerIndex: 0
+      },
+      {
+        id: "q2",
+        topic: "องค์ประกอบศิลป์ดิจิทัล",
+        question: "การเว้น 'พื้นที่ว่าง' (Negative Space) รอบวัตถุหลักในงานกราฟิกมีประโยชน์สำคัญอย่างไร?",
+        options: [
+          "ช่วยลดขนาดไฟล์รูปภาพให้เล็กลงโดยอัตโนมัติ",
+          "ทำให้สายตาผู้ชมพักผ่อน วัตถุหลักโดดเด่น และข้อความอ่านง่ายขึ้น",
+          "ทำให้สีพื้นหลังดูเข้มขึ้นโดยไม่ต้องปรับค่าความสว่าง",
+          "ช่วยให้โปรแกรม AI สร้างรายละเอียดพื้นหลังได้ซับซ้อนยิ่งขึ้น"
+        ],
+        answerIndex: 1
+      },
+      {
+        id: "q3",
+        topic: "องค์ประกอบศิลป์ดิจิทัล",
+        question: "หากต้องการออกแบบโปสเตอร์ประชาสัมพันธ์กิจกรรมโรงเรียนให้ผู้ชมมองเห็น 'ชื่อกิจกรรม → วันเวลา → รายละเอียด' ตามลำดับ ควรใช้หลักการใด?",
+        options: [
+          "ความสมดุลแบบสมมาตร (Symmetrical Balance)",
+          "พื้นผิวสัมผัส (Texture Repetition)",
+          "ลำดับชั้นการมองเห็น (Visual Hierarchy) ด้วยขนาดและความต่างของสี",
+          "การไล่ระดับความโปร่งใส (Opacity Gradient)"
+        ],
+        answerIndex: 2
+      },
+      {
+        id: "q4",
+        topic: "องค์ประกอบศิลป์ดิจิทัล",
+        question: "ข้อใดอธิบายความแตกต่างระหว่าง 'ความสมดุลแบบสมมาตร' (Symmetrical) และ 'แบบอสมมาตร' (Asymmetrical) ได้ถูกต้อง?",
+        options: [
+          "แบบสมมาตรใช้เฉพาะภาพขาวดำ ส่วนแบบอสมมาตรใช้ภาพสี",
+          "แบบสมมาตรสองข้างเหมือนกันให้ความมั่นคง ส่วนแบบอสมมาตรต่างกันแต่ถ่วงน้ำหนักให้ดูมีชีวิตชีวา",
+          "แบบสมมาตรเหมาะกับงานการ์ตูนเท่านั้น ส่วนแบบอสมมาตรใช้ในงานถ่ายภาพเท่านั้น",
+          "แบบสมมาตรไม่มีจุดสนใจ ส่วนแบบอสมมาตรมีจุดสนใจมากกว่า 5 จุด"
+        ],
+        answerIndex: 1
+      },
+      {
+        id: "q5",
+        topic: "องค์ประกอบศิลป์ดิจิทัล",
+        question: "การใช้แนวถนน แนวรั้ว หรือลำแสงในฉากแอนิเมชันพุ่งตรงไปยังตัวละครเอก เรียกว่าเทคนิคใด?",
+        options: [
+          "เส้นนำสายตา (Leading Lines)",
+          "การตัดทอนรูปทรง (Shape Simplification)",
+          "สัดส่วนทองคำแบบกลับด้าน (Inverse Golden Ratio)",
+          "การซ้อนทับพื้นผิว (Layer Masking)"
+        ],
+        answerIndex: 0
+      },
+
+      // --- หมวดที่ 2: ทฤษฎีสี (Color Theory) (ข้อ 6-10) ---
+      {
+        id: "q6",
+        topic: "ทฤษฎีสี (Color Theory)",
+        question: "ในการออกแบบสื่อแอนิเมชันและกราฟิกที่แสดงผลบนหน้าจอคอมพิวเตอร์หรือสมาร์ตโฟน ควรเลือกใช้ระบบสีใด?",
+        options: [
+          "CMYK เพราะให้สีสันสดใสบนหน้าจออิเล็กทรอนิกส์มากที่สุด",
+          "RGB เพราะเกิดจากการผสมแสงสีแดง เขียว และน้ำเงินสำหรับหน้าจอดิจิทัล",
+          "Pantone Spot Color เพราะรองรับการเคลื่อนไหวแบบ 60 เฟรมต่อวินาที",
+          "Grayscale เพราะช่วยประหยัดพลังงานแบตเตอรี่ของหน้าจอ"
+        ],
+        answerIndex: 1
+      },
+      {
+        id: "q7",
+        topic: "ทฤษฎีสี (Color Theory)",
+        question: "หากต้องการออกแบบปุ่มกดหรือข้อความสำคัญบนพื้นหลังโทน 'สีม่วง' (#6D28D9) ให้โดดเด่นสะดุดตาด้วยหลัก 'สีคู่ตรงข้าม' (Complementary) ควรเลือกใช้สีใด?",
+        options: [
+          "สีเหลืองหรือสีทอง",
+          "สีน้ำเงินเข้ม",
+          "สีม่วงอ่อนพาสเทล",
+          "สีเทาอมฟ้า"
+        ],
+        answerIndex: 0
+      },
+      {
+        id: "q8",
+        topic: "ทฤษฎีสี (Color Theory)",
+        question: "ค่า 'Saturation' ในวงจรสีดิจิทัล (HSV) หมายถึงคุณสมบัติใดของสี?",
+        options: [
+          "ชื่อเรียกของสีแท้ เช่น สีแดง สีเหลือง สีน้ำเงิน",
+          "ระดับความสว่างและความมืดของสีเมื่อผสมสีขาวหรือสีดำ",
+          "ความสดหรือความอิ่มตัวของสี หากลดลงจนต่ำสุดจะกลายเป็นสีเทา",
+          "ความโปร่งแสงของเลเยอร์สีเมื่อซ้อนทับกับพื้นหลัง"
+        ],
+        answerIndex: 2
+      },
+      {
+        id: "q9",
+        topic: "ทฤษฎีสี (Color Theory)",
+        question: "กฎสัดส่วนสี '60-30-10' ในการออกแบบสื่อกราฟิกมีความหมายตรงกับข้อใด?",
+        options: [
+          "สีพื้นหลัก 60% / สีรอง 30% / สีเน้นจุดสำคัญ (Accent) 10%",
+          "สีโทนร้อน 60% / สีโทนเย็น 30% / สีดำ 10%",
+          "ความสว่าง 60% / ความอิ่มตัว 30% / ความคมชัด 10%",
+          "พื้นที่รูปภาพ 60% / พื้นที่ข้อความ 30% / โลโก้ 10%"
+        ],
+        answerIndex: 0
+      },
+      {
+        id: "q10",
+        topic: "ทฤษฎีสี (Color Theory)",
+        question: "ถ้าต้องสร้างฉากแอนิเมชันที่สื่อถึง 'ความสงบ ล้ำสมัย และเทคโนโลยีอนาคต' ควรเลือกใช้ชุดสีกลุ่มใดเป็นหลัก?",
+        options: [
+          "ชุดสีโทนร้อน (แดง-ส้ม-เหลืองสด)",
+          "ชุดสีโทนเย็น (น้ำเงิน-ฟ้า-ม่วง)",
+          "ชุดสีเอิร์ธโทน (น้ำตาลเข้ม-เขียวขี้ม้า-ครีม)",
+          "ชุดสีนีออนสะท้อนแสงทุกสีในสัดส่วนเท่ากัน"
+        ],
+        answerIndex: 1
+      },
+
+      // --- หมวดที่ 3: เทคนิคการเขียนคำสั่ง (Prompting) (ข้อ 11-15) ---
+      {
+        id: "q11",
+        topic: "เทคนิคการเขียนคำสั่ง (Prompting)",
+        question: "โครงสร้างการเขียน Prompt ที่ดีเพื่อให้ AI สร้างภาพได้แม่นยำตามต้องการควรเรียงลำดับองค์ประกอบอย่างไร?",
+        options: [
+          "สัดส่วนภาพ → ชื่อโปรแกรม → ประธาน → สีพื้นหลัง",
+          "ประธาน/ตัวละคร → การกระทำและฉากหลัง → สไตล์ศิลปะ → แสงสีและอารมณ์ → สัดส่วนภาพ",
+          "คำสั่งปฏิเสธ (Negative) → อารมณ์ภาพ → ชื่อศิลปิน → ประธาน",
+          "ใส่เฉพาะคำคุณศัพท์สั้นๆ 1-2 คำ เพื่อให้ AI จินตนาการเองทั้งหมด"
+        ],
+        answerIndex: 1
+      },
+      {
+        id: "q12",
+        topic: "เทคนิคการเขียนคำสั่ง (Prompting)",
+        question: "คำสั่ง 'Negative Prompt' ในเครื่องมือสร้างภาพ AI มีหน้าที่หลักคืออะไร?",
+        options: [
+          "เปลี่ยนภาพสีให้กลายเป็นภาพฟิล์มเนกาทีฟขาวดำ",
+          "ระบุสิ่งที่ 'ไม่ต้องการ' ให้ปรากฏในภาพ เช่น ภาพเบลอ นิ้วมือเกิน หรือลายน้ำ",
+          "ลดความละเอียดของภาพเพื่อให้ประมวลผลเสร็จเร็วขึ้น",
+          "สั่งให้ AI สร้างภาพในโทนอารมณ์เศร้าและมืดหม่น"
+        ],
+        answerIndex: 1
+      },
+      {
+        id: "q13",
+        topic: "เทคนิคการเขียนคำสั่ง (Prompting)",
+        question: "หากต้องการสร้างภาพฉากหลังสำหรับวิดีโอแอนิเมชันแนวนอนแบบจอกว้าง (Widescreen) ควรระบุพารามิเตอร์สัดส่วนภาพใด?",
+        options: [
+          "--ar 1:1",
+          "--ar 9:16",
+          "--ar 16:9",
+          "--ar 3:4"
+        ],
+        answerIndex: 2
+      },
+      {
+        id: "q14",
+        topic: "เทคนิคการเขียนคำสั่ง (Prompting)",
+        question: "ข้อใดเป็นการปรับปรุง Prompt จากคำว่า 'a boy drawing' ให้ได้ภาพที่สวยงามและชัดเจนมากยิ่งขึ้น?",
+        options: [
+          "a boy drawing, good picture, nice, very beautiful, best",
+          "Thai teenage boy drawing animation on a tablet in a cozy purple studio, 3D Pixar style, soft rim lighting, --ar 16:9",
+          "boy, pen, table, room, color, light, draw",
+          "drawing boy without background and without any style"
+        ],
+        answerIndex: 1
+      },
+      {
+        id: "q15",
+        topic: "เทคนิคการเขียนคำสั่ง (Prompting)",
+        question: "หากภาพที่ AI สร้างออกมามีแสงเงาแบนเกินไปและตัวละครกลมกลืนไปกับฉากหลัง ควรเพิ่มคำสั่งใดใน Prompt?",
+        options: [
+          "flat lighting, low contrast, monochrome",
+          "rim lighting, cinematic depth of field, vibrant contrast",
+          "blurry background, pixel distortion, noisy texture",
+          "top-down blueprint, wireframe sketch only"
+        ],
+        answerIndex: 1
+      },
+
+      // --- หมวดที่ 4: สไตล์ภาพใน AI (AI Art Style) (ข้อ 16-20) ---
+      {
+        id: "q16",
+        topic: "สไตล์ภาพใน AI (AI Art Style)",
+        question: "'สไตล์ภาพใน AI' (AI Art Style) หมายถึงข้อใด?",
+        options: [
+          "ขนาดความกว้างและความยาวเป็นพิกเซลของไฟล์ภาพ",
+          "คำสั่งหรือรูปแบบศิลปะที่กำหนดลักษณะของภาพ ทั้งโทนสี พื้นผิว แสงเงา และอารมณ์",
+          "ลิขสิทธิ์และราคาค่าบริการรายเดือนของเว็บไซต์ AI",
+          "ความเร็วอินเทอร์เน็ตที่ใช้ในการดาวน์โหลดภาพจากเซิร์ฟเวอร์"
+        ],
+        answerIndex: 1
+      },
+      {
+        id: "q17",
+        topic: "สไตล์ภาพใน AI (AI Art Style)",
+        question: "หากต้องการสร้างตัวละครมาสคอตวัยรุ่นที่ดูน่ารัก ดวงตากลมโต พื้นผิวนุ่มนวล และมีมิติแสงเงาแบบภาพยนตร์แอนิเมชันยุคใหม่ ควรเลือกใช้คำสั่งสไตล์ใด?",
+        options: [
+          "3D Pixar / Disney animation style",
+          "Charcoal pencil rough sketch",
+          "8-bit retro pixel art",
+          "Technical CAD blueprint"
+        ],
+        answerIndex: 0
+      },
+      {
+        id: "q18",
+        topic: "สไตล์ภาพใน AI (AI Art Style)",
+        question: "คำสั่งสไตล์ 'Cyberpunk neon digital art' จะส่งผลต่อโทนสีและบรรยากาศของภาพอย่างไร?",
+        options: [
+          "ภาพสีน้ำอ่อนโยน ธรรมชาติสดใส ท้องฟ้าโปร่งในตอนกลางวัน",
+          "เมืองอนาคตยามค่ำคืน มีแสงไฟนีออนสีม่วง-ฟ้า และเงาสะท้อนสุดล้ำ",
+          "ภาพวาดลายเส้นดินสอขาวดำสไตล์หนังสือการ์ตูนยุคเก่า",
+          "ภาพจำลองสถาปัตยกรรมสีขาวล้วนไม่มีแสงเงา"
+        ],
+        answerIndex: 1
+      },
+      {
+        id: "q19",
+        topic: "สไตล์ภาพใน AI (AI Art Style)",
+        question: "หากต้องการออกแบบฉากห้องสตูดิโอแอนิเมชันขนาดจิ๋วในมุมมองเฉียงจากด้านบนแบบโมเดล 3 มิติ ควรใช้คำสั่งสไตล์ใด?",
+        options: [
+          "Watercolor botanical illustration",
+          "Isometric 3D miniature diorama style",
+          "Extreme close-up macro photography",
+          "Silhouette shadow puppet style"
+        ],
+        answerIndex: 1
+      },
+      {
+        id: "q20",
+        topic: "สไตล์ภาพใน AI (AI Art Style)",
+        question: "เหตุใดในการผลิตสื่อแอนิเมชันหรือโปสเตอร์ชุดเดียวกัน จึงต้องกำหนด 'AI Art Style' ให้สม่ำเสมอทุกภาพ?",
+        options: [
+          "เพื่อให้ AI ใช้เวลาประมวลผลไม่เกิน 1 วินาทีต่อภาพ",
+          "เพื่อสร้างเอกลักษณ์ทางสายตา (Visual Consistency) ให้ชิ้นงานดูเป็นเรื่องราวเดียวกันอย่างมืออาชีพ",
+          "เพื่อป้องกันไม่ให้ไฟล์ภาพมีขนาดเกิน 100 กิโลไบต์",
+          "เพราะโปรแกรมตัดต่อวิดีโอไม่รองรับภาพที่มีสไตล์ต่างกัน"
+        ],
+        answerIndex: 1
+      }
+    ];
+
+    // =========================================================================
+    // 3. DEFAULT LESSONS DATA (EDITABLE & EXPANDABLE BY TEACHER/ADMIN)
+    // =========================================================================
+    const DEFAULT_LESSONS = [
+      {
+        id: "lesson-1",
+        order: 1,
+        badge: "บทที่ 1",
+        title: "องค์ประกอบศิลป์ดิจิทัล (Digital Art Composition)",
+        duration: "15 นาที",
+        summary: "เข้าใจหลักการจัดวางองค์ประกอบในงานกราฟิกและฉากแอนิเมชัน เพื่อให้ภาพดูสมดุล มีจุดสนใจชัดเจน และสื่อสารได้อย่างทรงพลัง",
+        sections: [
+          {
+            heading: "1. กฎสามส่วน (Rule of Thirds) และจุดสนใจ (Focal Point)",
+            body: "แบ่งพื้นที่ภาพออกเป็น 9 ช่องเท่าๆ กันด้วยเส้นแนวนอน 2 เส้น และแนวตั้ง 2 เส้น การวางตัวละครหรือวัตถุสำคัญไว้บริเวณ 'จุดตัด' ทั้ง 4 จุด จะทำให้ภาพดูเป็นธรรมชาติ มีพลัง และน่าสนใจมากกว่าการวางไว้กึ่งกลางภาพเสมอไป"
+          },
+          {
+            heading: "2. ความสมดุล (Balance) และพื้นที่ว่าง (Negative Space)",
+            body: "ความสมดุลมีทั้งแบบสมมาตร (Symmetrical) ที่ให้ความรู้สึกมั่นคงเป็นทางการ และแบบอสมมาตร (Asymmetrical) ที่ดูทันสมัยมีชีวิตชีวา นอกจากนี้ การเว้น 'พื้นที่ว่าง' รอบจุดเด่นจะช่วยให้สายตาพักผ่อน ข้อความอ่านง่าย และงานออกแบบดูระดับมืออาชีพ"
+          },
+          {
+            heading: "3. ลำดับชั้นการมองเห็น (Visual Hierarchy) และเส้นนำสายตา",
+            body: "ใช้ขนาดตัวอักษร ความหนา ความต่างของสี (Contrast) และเส้นนำสายตา (Leading Lines) เช่น แนวถนน หรือแสงไฟ เพื่อควบคุมให้ผู้ชมมองเห็น 'หัวข้อหลัก → ภาพเด่น → รายละเอียดรอง' ตามลำดับที่เราต้องการ"
+          }
+        ],
+        keyTakeaway: "ภาพสวยไม่จำเป็นต้องใส่องค์ประกอบให้เต็มพื้นที่ แต่ต้องจัดวางให้ 'มีจุดเด่น มีพื้นที่หายใจ และนำสายตาได้ชัดเจน'",
+        interactiveType: "composition"
+      },
+      {
+        id: "lesson-2",
+        order: 2,
+        badge: "บทที่ 2",
+        title: "ทฤษฎีสี (Color Theory) สำหรับสื่อดิจิทัล",
+        duration: "15 นาที",
+        summary: "เรียนรู้จิตวิทยาสี การจับคู่สีบนวงจรสี ระบบสี RGB และกฎสัดส่วนสี 60-30-10 เพื่อสร้างอารมณ์ให้กับงานแอนิเมชัน",
+        sections: [
+          {
+            heading: "1. องค์ประกอบของสี: Hue, Saturation, Value (HSV)",
+            body: "Hue คือชื่อสีแท้บนวงจรสี, Saturation คือความสดหรือความอิ่มตัวของสี (ลดลงจะเป็นสีเทา), และ Value คือความสว่าง-ความมืดของสี สำหรับงานหน้าจอดิจิทัลและแอนิเมชันให้ใช้โหมดสี RGB เสมอ"
+          },
+          {
+            heading: "2. การจับคู่สีอย่างมืออาชีพ",
+            body: "• สีคู่ตรงข้าม (Complementary): เช่น ม่วง-เหลือง, น้ำเงิน-ส้ม ให้ความตัดกันสูง ดึงดูดสายตาได้ดีมาก\n• สีข้างเคียง (Analogous): เช่น น้ำเงิน-ฟ้า-ม่วง ให้ความรู้สึกกลมกลืน นุ่มนวล สบายตา\n• สีโทนร้อน vs โทนเย็น: โทนร้อนสื่อถึงพลัง ความตื่นเต้น อบอุ่น ส่วนโทนเย็นสื่อถึงความสงบ ล้ำสมัย และลึกลับ"
+          },
+          {
+            heading: "3. กฎสัดส่วนสี 60-30-10",
+            body: "เพื่อไม่ให้สีในงานตีกันจนลายตา ควรแบ่งสัดส่วนการใช้สีเป็น สีพื้นหลัก (Dominant) 60%, สีรอง (Secondary) 30%, และสีเน้นจุดสำคัญหรือปุ่ม (Accent) 10%"
+          }
+        ],
+        keyTakeaway: "สีคือเครื่องมือเล่าอารมณ์ที่เร็วที่สุด เลือกคู่สีให้ตรงกับอารมณ์เรื่อง และคุมสัดส่วนด้วยกฎ 60-30-10",
+        interactiveType: "color"
+      },
+      {
+        id: "lesson-3",
+        order: 3,
+        badge: "บทที่ 3",
+        title: "เทคนิคการเขียนคำสั่ง (Prompting) สร้างภาพด้วย AI",
+        duration: "20 นาที",
+        summary: "ฝึกเขียนคำสั่ง Prompt อย่างเป็นระบบ พร้อมเทคนิค Negative Prompt และ Aspect Ratio เพื่อสั่งให้ AI สร้างภาพได้ดั่งใจ",
+        sections: [
+          {
+            heading: "1. สูตรลับ 5 ส่วนของการเขียน Prompt ระดับโปร",
+            body: "[1. ประธาน/ตัวละคร] + [2. การกระทำและฉากหลัง] + [3. สไตล์ศิลปะ] + [4. แสง สี และอารมณ์] + [5. มุมกล้องและสัดส่วนภาพ]\nตัวอย่าง: \"Cute Thai teenage animator holding a digital stylus in a cozy purple studio, 3D Pixar style, soft rim lighting, cinematic composition, --ar 16:9\""
+          },
+          {
+            heading: "2. การใช้ Negative Prompt และ Aspect Ratio",
+            body: "Negative Prompt คือการบอก AI ว่า 'ไม่เอาอะไร' เช่น blurry, extra fingers, watermark, distorted text เพื่อลดข้อผิดพลาด ส่วน Aspect Ratio ใช้กำหนดสัดส่วน เช่น 16:9 สำหรับฉากวิดีโอแนวนอน, 9:16 สำหรับคลิปแนวตั้ง และ 1:1 สำหรับโพสต์โซเชียล"
+          }
+        ],
+        keyTakeaway: "ยิ่งอธิบายรายละเอียดชัดเจนเป็นลำดับ (ใคร ทำอะไร ที่ไหน สไตล์ใด แสงแบบไหน) AI ยิ่งสร้างภาพได้ตรงใจมากขึ้น",
+        interactiveType: "prompt-builder"
+      },
+      {
+        id: "lesson-4",
+        order: 4,
+        badge: "บทที่ 4",
+        title: "สไตล์ภาพใน AI (AI Art Style)",
+        duration: "15 นาที",
+        summary: "รู้จักคำศัพท์สไตล์ศิลปะยอดนิยมใน AI ที่ช่วยกำหนดโทนสี พื้นผิว แสงเงา และอารมณ์ของภาพได้อย่างรวดเร็ว",
+        sections: [
+          {
+            heading: "สไตล์ภาพคืออะไร และสำคัญอย่างไร?",
+            body: "AI Art Style คือคำสั่งหรือรูปแบบศิลปะที่กำหนดเอกลักษณ์ของภาพ ทั้งพื้นผิว (Texture) แสงเงา (Lighting) และอารมณ์ (Mood) การเลือกสไตล์ให้เหมาะกับกลุ่มเป้าหมายวัยรุ่นและเนื้อหาจะทำให้งานสื่อสารได้โดดเด่นทันที"
+          },
+          {
+            heading: "คลังคำสั่งสไตล์ยอดนิยม (คลิกคัดลอกไปทดลองใช้ได้เลย)",
+            body: "เลือกสไตล์ที่เหมาะกับชิ้นงานของคุณด้านล่าง แล้วนำไปผสานใน Prompt เพื่อสร้างเอกลักษณ์ที่สม่ำเสมอตลอดทั้งชุดสื่อแอนิเมชัน"
+          }
+        ],
+        keyTakeaway: "การคุมสไตล์ (Style Consistency) ให้ไปในทิศทางเดียวกันทั้งชิ้นงาน คือกุญแจสำคัญของงาน Animation มืออาชีพ",
+        interactiveType: "styles"
+      }
+    ];
+
+    // =========================================================================
+    // 4. DEFAULT STUDENTS DATA (STUDENT ID AS PRIMARY KEY)
+    // =========================================================================
+    const DEFAULT_STUDENTS = [
+      {
+        studentId: "67001",
+        password: "1234",
+        name: "ด.ช.ธนกฤต ใจดี",
+        classroom: "ม.3/1",
+        pretestScore: null,
+        posttestScore: null,
+        completedLessons: [],
+        workshopSubmission: null,
+        passedDate: null
+      },
+      {
+        studentId: "67002",
+        password: "1234",
+        name: "ด.ญ.ณัฐธิดา สร้างสรรค์",
+        classroom: "ม.3/1",
+        pretestScore: 12,
+        posttestScore: 18,
+        completedLessons: ["lesson-1", "lesson-2", "lesson-3", "lesson-4"],
+        workshopSubmission: {
+          imageData: "https://placehold.co/800x450/6D28D9/FFFFFF?text=AI+Animation+Poster+67002",
+          title: "โปสเตอร์ประชาสัมพันธ์ชมรม Animation โรงเรียนพระบางวิทยา",
+          promptNote: "3D Pixar style, Thai student animator in purple studio, rule of thirds, 60-30-10 color palette --ar 16:9",
+          submittedAt: "28 พฤศจิกายน 2569"
+        },
+        passedDate: "28 พฤศจิกายน 2569"
+      },
+      {
+        studentId: "67003",
+        password: "1234",
+        name: "ด.ช.ภูมิภัทร ศิลป์งาม",
+        classroom: "ม.3/1",
+        pretestScore: 10,
+        posttestScore: 16,
+        completedLessons: ["lesson-1", "lesson-2", "lesson-3", "lesson-4"],
+        workshopSubmission: {
+          imageData: "https://placehold.co/800x450/8B5CF6/FFFFFF?text=Cyberpunk+Nakhon+Sawan+67003",
+          title: "ฉากแอนิเมชันเมืองนครสวรรค์แห่งอนาคต",
+          promptNote: "Cyberpunk neon art style, glowing purple and gold lights, rim lighting --ar 16:9",
+          submittedAt: "28 พฤศจิกายน 2569"
+        },
+        passedDate: "28 พฤศจิกายน 2569"
+      },
+      {
+        studentId: "67004",
+        password: "1234",
+        name: "ด.ญ.กัญญารัตน์ วงศ์สี",
+        classroom: "ม.3/2",
+        pretestScore: 11,
+        posttestScore: 19,
+        completedLessons: ["lesson-1", "lesson-2", "lesson-3", "lesson-4"],
+        workshopSubmission: {
+          imageData: "https://placehold.co/800x450/5B21B6/FFFFFF?text=Isometric+Animation+Lab+67004",
+          title: "ห้องปฏิบัติการคอมพิวเตอร์แอนิเมชัน 3 มิติ",
+          promptNote: "Isometric 3D diorama, miniature animation studio, soft shadows --ar 16:9",
+          submittedAt: "29 พฤศจิกายน 2569"
+        },
+        passedDate: "29 พฤศจิกายน 2569"
+      },
+      {
+        studentId: "67005",
+        password: "1234",
+        name: "ด.ช.กิตติกวิน พัฒนศิลป์",
+        classroom: "ม.3/2",
+        pretestScore: 9,
+        posttestScore: 14,
+        completedLessons: ["lesson-1", "lesson-2", "lesson-3", "lesson-4"],
+        workshopSubmission: {
+          imageData: "https://placehold.co/800x450/7C3AED/FFFFFF?text=Ghibli+School+Scene+67005",
+          title: "บรรยากาศโรงเรียนพระบางวิทยายามเย็น",
+          promptNote: "Studio Ghibli anime style, warm golden hour sunlight, peaceful sky --ar 16:9",
+          submittedAt: "29 พฤศจิกายน 2569"
+        },
+        passedDate: null
+      },
+      {
+        studentId: "67006",
+        password: "1234",
+        name: "ด.ญ.พิมพ์ชนก นวัตกรรม",
+        classroom: "ม.3/3",
+        pretestScore: 13,
+        posttestScore: 17,
+        completedLessons: ["lesson-1", "lesson-2", "lesson-3", "lesson-4"],
+        workshopSubmission: {
+          imageData: "https://placehold.co/800x450/4C1D95/FFFFFF?text=Robot+Mascot+Design+67006",
+          title: "ออกแบบตัวละครมาสคอตหุ่นยนต์นักสร้างสื่อ",
+          promptNote: "3D Pixar Disney animation style, cute purple robot mascot, studio lighting --ar 1:1",
+          submittedAt: "29 พฤศจิกายน 2569"
+        },
+        passedDate: "29 พฤศจิกายน 2569"
+      },
+      {
+        studentId: "67007",
+        password: "1234",
+        name: "ด.ช.วรเมธ แสงเงา",
+        classroom: "ม.3/3",
+        pretestScore: 8,
+        posttestScore: null,
+        completedLessons: ["lesson-1", "lesson-2"],
+        workshopSubmission: null,
+        passedDate: null
+      }
+    ];
+
+    // =========================================================================
+    // 5. APPLICATION STATE
+    // =========================================================================
+    const state = {
+      students: JSON.parse(JSON.stringify(DEFAULT_STUDENTS)),
+      lessons: JSON.parse(JSON.stringify(DEFAULT_LESSONS)),
+      currentUser: null, // { role: 'student', studentId } | { role: 'admin', name }
+      studentStep: "pretest", // 'pretest' | 'lessons' | 'posttest' | 'certificate'
+      activeLessonId: "lesson-1",
+      quiz: null, // { mode: 'pretest'|'posttest', questions: [], currentIdx: 0, answers: {}, submitted: false, score: 0 }
+      adminTab: "dashboard", // 'dashboard' | 'lessons' | 'students' | 'sheets'
+      adminClassFilter: "ALL",
+      adminStudentSearch: "",
+      workshopDraftImage: null,
+      gsheetUrl: "",
+      isSyncing: false,
+      lastSyncedAt: null,
+      charts: {
+        bar: null,
+        doughnut: null
+      }
+    };
+
+    function getCurrentStudent() {
+      if (!state.currentUser || state.currentUser.role !== "student") return null;
+      return state.students.find((s) => s.studentId === state.currentUser.studentId) || null;
+    }
+
+    // จัดรูปแบบชื่อห้องเรียนและดึงรายชื่อห้องเรียนทั้งหมดที่มีอยู่ในระบบแบบอัตโนมัติ (รองรับทุกห้องจาก Google Sheets)
+    function normalizeClassroom(val) {
+      const cleaned = String(val ?? "").trim();
+      return cleaned || "ไม่ระบุห้อง";
+    }
+
+    function normalizeStudentObject(raw) {
+      if (!raw) return null;
+      const studentId = String(raw.studentId ?? "").trim();
+      if (!studentId) return null;
+      const pre = raw.pretestScore === "" || raw.pretestScore === null || raw.pretestScore === undefined
+        ? null
+        : Number(raw.pretestScore);
+      const post = raw.posttestScore === "" || raw.posttestScore === null || raw.posttestScore === undefined
+        ? null
+        : Number(raw.posttestScore);
+      return {
+        studentId,
+        password: String(raw.password ?? "").trim(),
+        name: String(raw.name ?? "").trim(),
+        classroom: normalizeClassroom(raw.classroom),
+        pretestScore: Number.isNaN(pre) ? null : pre,
+        posttestScore: Number.isNaN(post) ? null : post,
+        completedLessons: Array.isArray(raw.completedLessons) ? raw.completedLessons.map(String) : [],
+        workshopSubmission: raw.workshopSubmission && raw.workshopSubmission.imageData
+          ? {
+              imageData: String(raw.workshopSubmission.imageData),
+              title: String(raw.workshopSubmission.title ?? ""),
+              promptNote: String(raw.workshopSubmission.promptNote ?? ""),
+              submittedAt: String(raw.workshopSubmission.submittedAt ?? "")
+            }
+          : null,
+        passedDate: raw.passedDate ? String(raw.passedDate) : null
+      };
+    }
+
+    function getAllClassrooms() {
+      const set = new Set();
+      state.students.forEach((s) => {
+        set.add(normalizeClassroom(s.classroom));
+      });
+      if (set.size === 0) {
+        CONFIG.classrooms.forEach((c) => set.add(c));
+      }
+      return Array.from(set).sort((a, b) => {
+        if (a === "ไม่ระบุห้อง") return 1;
+        if (b === "ไม่ระบุห้อง") return -1;
+        return a.localeCompare(b, "th", { numeric: true });
+      });
+    }
+
+    // =========================================================================
+    // 6. UTILITY HELPERS (UI, ESCAPE, DATE, SHUFFLE, MODAL, IMAGE COMPRESSION)
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const temp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = temp;
+      }
+      return copy;
+    }
+
+    function getThaiDateString() {
+      const months = [
+        "มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน",
+        "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม"
+      ];
+      const now = new Date();
+      return `${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear() + 543}`;
+    }
+
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toast-container");
+      if (!container) return;
+
+      const styles = {
+        success: "bg-emerald-600 text-white border-emerald-500",
+        error: "bg-rose-600 text-white border-rose-500",
+        warning: "bg-amber-500 text-white border-amber-400",
+        info: "bg-[#18181B] text-white border-zinc-700"
+      };
+      const icons = {
+        success: "check-circle-2",
+        error: "alert-circle",
+        warning: "alert-triangle",
+        info: "info"
+      };
+
+      const toast = document.createElement("div");
+      toast.className = `pointer-events-auto flex items-start gap-2.5 px-4 py-3 rounded-2xl border shadow-xl text-xs sm:text-sm font-medium animate-fade-in ${styles[type] || styles.info}`;
+      toast.innerHTML = `
+        <i data-lucide="${icons[type] || icons.info}" class="w-4 h-4 shrink-0 mt-0.5"></i>
+        <span class="leading-snug">${escapeHtml(message)}</span>
+      `;
+      container.appendChild(toast);
+      if (window.lucide) lucide.createIcons();
+
+      setTimeout(() => {
+        toast.style.transition = "opacity 0.25s ease, transform 0.25s ease";
+        toast.style.opacity = "0";
+        toast.style.transform = "translateY(6px)";
+        setTimeout(() => toast.remove(), 260);
+      }, 3600);
+    }
+
+    function copyTextToClipboard(text, successMsg = "คัดลอกเรียบร้อยแล้ว!") {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast(successMsg, "success"))
+          .catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMsg, "success");
+      } catch (e) {
+        showToast("ไม่สามารถคัดลอกอัตโนมัติได้ กรุณาคัดลอกด้วยตนเอง", "warning");
+      } finally {
+        ta.remove();
+      }
+    }
+
+    function openModal(htmlContent) {
+      const overlay = document.getElementById("modal-overlay");
+      const box = document.getElementById("modal-box");
+      if (!overlay || !box) return;
+      box.innerHTML = htmlContent;
+      overlay.classList.remove("hidden");
+      overlay.classList.add("flex");
+      overlay.onclick = (e) => {
+        if (e.target === overlay) closeModal();
+      };
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeModal() {
+      const overlay = document.getElementById("modal-overlay");
+      const box = document.getElementById("modal-box");
+      if (!overlay || !box) return;
+      overlay.classList.add("hidden");
+      overlay.classList.remove("flex");
+      box.innerHTML = "";
+    }
+
+    function showConfirmModal({ title, message, confirmText = "ยืนยัน", confirmColor = "bg-[#6D28D9] hover:bg-[#5B21B6]", onConfirm }) {
+      openModal(`
+        <div class="p-6 space-y-4">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+              <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="text-base font-bold text-slate-900">${escapeHtml(title)}</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${escapeHtml(message)}</p>
+            </div>
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" id="confirm-modal-cancel" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition">ยกเลิก</button>
+            <button type="button" id="confirm-modal-ok" class="px-5 py-2 rounded-xl text-white text-sm font-semibold shadow-sm transition ${confirmColor}">${escapeHtml(confirmText)}</button>
+          </div>
+        </div>
+      `);
+      document.getElementById("confirm-modal-cancel").onclick = closeModal;
+      document.getElementById("confirm-modal-ok").onclick = () => {
+        closeModal();
+        if (typeof onConfirm === "function") onConfirm();
+      };
+    }
+
+    function compressImageFile(file, maxDim = 560, quality = 0.68) {
+      return new Promise((resolve, reject) => {
+        if (!file || !file.type || !file.type.startsWith("image/")) {
+          reject(new Error("กรุณาเลือกไฟล์รูปภาพเท่านั้น (JPG, PNG, WEBP)"));
+          return;
+        }
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("ไม่สามารถอ่านไฟล์รูปภาพได้"));
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onerror = () => reject(new Error("ไฟล์รูปภาพไม่ถูกต้องหรือเสียหาย"));
+          img.onload = () => {
+            let curMax = maxDim;
+            let curQuality = quality;
+            let dataUrl = "";
+
+            for (let attempt = 0; attempt < 5; attempt++) {
+              let w = img.width;
+              let h = img.height;
+              if (w > curMax || h > curMax) {
+                if (w >= h) {
+                  h = Math.round((h * curMax) / w);
+                  w = curMax;
+                } else {
+                  w = Math.round((w * curMax) / h);
+                  h = curMax;
+                }
+              }
+              const canvas = document.createElement("canvas");
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext("2d");
+              ctx.fillStyle = "#FFFFFF";
+              ctx.fillRect(0, 0, w, h);
+              ctx.drawImage(img, 0, 0, w, h);
+              dataUrl = canvas.toDataURL("image/jpeg", curQuality);
+
+              // คุมขนาดให้ไม่เกิน 48,000 ตัวอักษร เพื่อบันทึกในเซลล์ Google Sheets ได้อย่างปลอดภัย
+              if (dataUrl.length <= 48000) break;
+              curMax = Math.round(curMax * 0.78);
+              curQuality = Math.max(0.35, curQuality - 0.1);
+            }
+            resolve(dataUrl);
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // =========================================================================
+    // 7. LOCAL STORAGE & GOOGLE SHEETS SYNC LAYER
+    // =========================================================================
+    function loadFromLocalStorage() {
+      try {
+        const savedStu = localStorage.getItem(LOCAL_KEYS.students);
+        if (savedStu) {
+          const parsed = JSON.parse(savedStu);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            state.students = parsed.map(normalizeStudentObject).filter(Boolean);
+          }
+        }
+      } catch (e) {
+        console.warn("Unable to read students from localStorage:", e);
+      }
+
+      try {
+        const savedLes = localStorage.getItem(LOCAL_KEYS.lessons);
+        if (savedLes) {
+          const parsed = JSON.parse(savedLes);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            state.lessons = parsed.sort((a, b) => (a.order || 0) - (b.order || 0));
+          }
+        }
+      } catch (e) {
+        console.warn("Unable to read lessons from localStorage:", e);
+      }
+    }
+
+    function persistToLocalStorage() {
+      try {
+        localStorage.setItem(LOCAL_KEYS.students, JSON.stringify(state.students));
+        localStorage.setItem(LOCAL_KEYS.lessons, JSON.stringify(state.lessons));
+      } catch (e) {
+        console.warn("LocalStorage quota warning:", e);
+      }
+    }
+
+    function resolveGoogleSheetUrl() {
+      let url = "";
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const apiParam = params.get("api");
+        if (apiParam && apiParam.startsWith("https://script.google.com/")) {
+          url = apiParam.trim();
+          localStorage.setItem(LOCAL_KEYS.apiUrl, url);
+        }
+      } catch (e) {
+        console.warn("URL param parse error:", e);
+      }
+
+      if (!url) {
+        try {
+          url = (localStorage.getItem(LOCAL_KEYS.apiUrl) || "").trim();
+        } catch (e) {
+          url = "";
+        }
+      }
+
+      if (!url && CONFIG.googleSheetApiUrl) {
+        url = CONFIG.googleSheetApiUrl.trim();
+      }
+
+      state.gsheetUrl = url;
+    }
+
+    function updateConnectionBadge() {
+      const badge = document.getElementById("storage-status-badge");
+      if (!badge) return;
+      if (state.gsheetUrl) {
+        const timeText = state.lastSyncedAt ? ` • ซิงค์ล่าสุด ${state.lastSyncedAt}` : "";
+        badge.innerHTML = `
+          <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
+          เชื่อมต่อ Google Sheets แล้ว${escapeHtml(timeText)}
+        `;
+      } else {
+        badge.innerHTML = `
+          <span class="w-2 h-2 rounded-full bg-amber-400 inline-block"></span>
+          โหมดในเครื่อง (localStorage) • ตั้งค่าเชื่อมต่อ Google Sheets ได้ในหน้า Admin
+        `;
+      }
+    }
+
+    async function postToGoogleSheets(payload) {
+      if (!state.gsheetUrl) return false;
+      try {
+        const res = await fetch(state.gsheetUrl, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (data && data.status === "success") {
+          state.lastSyncedAt = new Date().toLocaleTimeString("th-TH", { hour: "2-digit", minute: "2-digit" });
+          updateConnectionBadge();
+          return true;
+        }
+        return false;
+      } catch (err) {
+        console.warn("Google Sheets POST failed:", err);
+        return false;
+      }
+    }
+
+    async function syncFromGoogleSheets(silent = false) {
+      if (!state.gsheetUrl) return false;
+      state.isSyncing = true;
+      try {
+        const sep = state.gsheetUrl.includes("?") ? "&" : "?";
+        const res = await fetch(`${state.gsheetUrl}${sep}action=getAll&t=${Date.now()}`);
+        const data = await res.json();
+
+        if (data && data.status === "success") {
+          const remoteStudents = Array.isArray(data.students) ? data.students.map(normalizeStudentObject).filter(Boolean) : [];
+          const remoteLessons = Array.isArray(data.lessons) ? data.lessons : [];
+
+          if (remoteStudents.length === 0 && remoteLessons.length === 0) {
+            await pushAllToGoogleSheets(true);
+          } else {
+            if (remoteStudents.length > 0) {
+              state.students = remoteStudents;
+            }
+            if (remoteLessons.length > 0) {
+              state.lessons = remoteLessons.sort((a, b) => (a.order || 0) - (b.order || 0));
+            }
+            persistToLocalStorage();
+          }
+
+          state.lastSyncedAt = new Date().toLocaleTimeString("th-TH", { hour: "2-digit", minute: "2-digit" });
+          updateConnectionBadge();
+          if (!silent) {
+            showToast(`ซิงค์ข้อมูลจาก Google Sheets สำเร็จ! (นักเรียน ${state.students.length} คน • บทเรียน ${state.lessons.length} หัวข้อ)`, "success");
+          }
+          return true;
+        }
+        if (!silent) {
+          showToast("ไม่สามารถอ่านข้อมูลจาก Google Sheets ได้ กรุณาตรวจสอบการตั้งค่าสิทธิ์ Web App เป็น 'ทุกคน (Anyone)'", "error");
+        }
+        return false;
+      } catch (err) {
+        console.warn("Google Sheets GET failed:", err);
+        if (!silent) {
+          showToast("เชื่อมต่อ Google Sheets ไม่สำเร็จ กรุณาตรวจสอบ URL หรืออินเทอร์เน็ต", "error");
+        }
+        return false;
+      } finally {
+        state.isSyncing = false;
+      }
+    }
+
+    async function pushAllToGoogleSheets(silent = false) {
+      if (!state.gsheetUrl) return false;
+      const ok = await postToGoogleSheets({
+        action: "syncAll",
+        students: state.students,
+        lessons: state.lessons
+      });
+      if (!silent) {
+        if (ok) {
+          showToast("อัปโหลดข้อมูลนักเรียนและบทเรียนทั้งหมดขึ้น Google Sheets เรียบร้อยแล้ว!", "success");
+        } else {
+          showToast("ไม่สามารถอัปโหลดข้อมูลขึ้น Google Sheets ได้ กรุณาลองใหม่อีกครั้ง", "error");
+        }
+      }
+      return ok;
+    }
+
+    function saveStudentRecord(studentObj) {
+      const normalized = normalizeStudentObject(studentObj);
+      if (!normalized) return;
+      const idx = state.students.findIndex((s) => s.studentId === normalized.studentId);
+      if (idx >= 0) {
+        state.students[idx] = normalized;
+      } else {
+        state.students.push(normalized);
+      }
+      persistToLocalStorage();
+      if (state.gsheetUrl) {
+        postToGoogleSheets({ action: "saveStudent", student: normalized });
+      }
+    }
+
+    function deleteStudentRecord(studentId) {
+      const targetId = String(studentId).trim();
+      state.students = state.students.filter((s) => s.studentId !== targetId);
+      persistToLocalStorage();
+      if (state.gsheetUrl) {
+        postToGoogleSheets({ action: "deleteStudent", studentId: targetId });
+      }
+    }
+
+    function saveLessonRecord(lessonObj) {
+      if (!lessonObj || !lessonObj.id) return;
+      const idx = state.lessons.findIndex((l) => l.id === lessonObj.id);
+      if (idx >= 0) {
+        state.lessons[idx] = lessonObj;
+      } else {
+        state.lessons.push(lessonObj);
+      }
+      state.lessons.sort((a, b) => (a.order || 0) - (b.order || 0));
+      persistToLocalStorage();
+      if (state.gsheetUrl) {
+        postToGoogleSheets({ action: "saveLesson", lesson: lessonObj });
+      }
+    }
+
+    function deleteLessonRecord(lessonId) {
+      const targetId = String(lessonId).trim();
+      state.lessons = state.lessons.filter((l) => l.id !== targetId);
+      persistToLocalStorage();
+      if (state.gsheetUrl) {
+        postToGoogleSheets({ action: "deleteLesson", lessonId: targetId });
+      }
+    }
+
+    // =========================================================================
+    // 8. MAIN RENDER ROUTER & HEADER
+    // =========================================================================
+    function renderHeader() {
+      const area = document.getElementById("header-user-area");
+      if (!area) return;
+
+      if (!state.currentUser) {
+        area.innerHTML = `
+          <span class="hidden sm:inline-flex items-center gap-1.5 text-xs bg-white/10 text-purple-200 px-3 py-1.5 rounded-full border border-white/10">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#8B5CF6]"></i>
+            ${escapeHtml(CONFIG.subjectGroup)}
+          </span>
+        `;
+        return;
+      }
+
+      if (state.currentUser.role === "admin") {
+        area.innerHTML = `
+          <div class="flex items-center gap-2 sm:gap-3">
+            <div class="hidden sm:block text-right">
+              <div class="text-xs font-semibold text-white">${escapeHtml(CONFIG.teacherName)}</div>
+              <div class="text-[11px] text-purple-300">ผู้ดูแลระบบ (Admin)</div>
+            </div>
+            <button id="btn-logout" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-rose-600 text-white text-xs font-semibold transition inline-flex items-center gap-1.5 border border-white/10">
+              <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+              <span>ออกจากระบบ</span>
+            </button>
+          </div>
+        `;
+      } else {
+        const stu = getCurrentStudent();
+        area.innerHTML = `
+          <div class="flex items-center gap-2 sm:gap-3">
+            <div class="hidden sm:block text-right">
+              <div class="text-xs font-semibold text-white">${escapeHtml(stu ? stu.name : "")}</div>
+              <div class="text-[11px] text-purple-300">รหัส ${escapeHtml(stu ? stu.studentId : "")} • ${escapeHtml(stu ? stu.classroom : "")}</div>
+            </div>
+            <button id="btn-logout" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-rose-600 text-white text-xs font-semibold transition inline-flex items-center gap-1.5 border border-white/10">
+              <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+              <span>ออกจากระบบ</span>
+            </button>
+          </div>
+        `;
+      }
+
+      const logoutBtn = document.getElementById("btn-logout");
+      if (logoutBtn) {
+        logoutBtn.onclick = () => {
+          state.currentUser = null;
+          state.quiz = null;
+          destroyCharts();
+          renderApp();
+          showToast("ออกจากระบบเรียบร้อยแล้ว", "info");
+        };
+      }
+    }
+
+    function destroyCharts() {
+      if (state.charts.bar) {
+        state.charts.bar.destroy();
+        state.charts.bar = null;
+      }
+      if (state.charts.doughnut) {
+        state.charts.doughnut.destroy();
+        state.charts.doughnut = null;
+      }
+    }
+
+    function renderApp() {
+      renderHeader();
+      const main = document.getElementById("app-main");
+      if (!main) return;
+
+      if (!state.currentUser) {
+        destroyCharts();
+        renderLoginView(main);
+      } else if (state.currentUser.role === "admin") {
+        renderAdminView(main);
+      } else {
+        destroyCharts();
+        renderStudentView(main);
+      }
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 9. LOGIN VIEW (STUDENT & ADMIN)
+    // =========================================================================
+    function renderLoginView(container) {
+      container.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center py-2 sm:py-6 animate-fade-in">
+          <!-- Left Hero Info -->
+          <div class="lg:col-span-7 space-y-5">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-100 text-[#6D28D9] text-xs font-semibold border border-purple-200">
+              <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+              <span>บทเรียนออนไลน์สำหรับนักเรียนระดับมัธยมศึกษาตอนต้น (อายุ 14-15 ปี)</span>
+            </div>
+
+            <h2 class="text-2xl sm:text-4xl font-bold text-slate-900 leading-tight">
+              เรียนรู้การสร้างสรรค์สื่อ <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#6D28D9] to-[#8B5CF6]">Animation & AI Graphic</span> อย่างเป็นขั้นตอน
+            </h2>
+
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+              รายวิชา <strong>${escapeHtml(CONFIG.courseName)}</strong> โดย <strong>${escapeHtml(CONFIG.teacherName)}</strong> ${escapeHtml(CONFIG.schoolName)}
+              ฝึกทักษะองค์ประกอบศิลป์ดิจิทัล ทฤษฎีสี การเขียน Prompt และสไตล์ภาพ AI พร้อมรับเกียรติบัตรไฟล์ PDF เมื่อสอบผ่านเกณฑ์ร้อยละ 80
+            </p>
+
+            <!-- 4 Learning Steps Preview -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex items-start gap-3">
+                <div class="w-9 h-9 rounded-xl bg-purple-100 text-[#6D28D9] flex items-center justify-center font-bold text-sm shrink-0">1</div>
+                <div>
+                  <h3 class="text-sm font-bold text-slate-800">ทดสอบก่อนเรียน (Pretest)</h3>
+                  <p class="text-xs text-slate-500 mt-0.5">วัดความรู้พื้นฐาน 20 ข้อ ระดับปานกลาง</p>
+                </div>
+              </div>
+              <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex items-start gap-3">
+                <div class="w-9 h-9 rounded-xl bg-purple-100 text-[#6D28D9] flex items-center justify-center font-bold text-sm shrink-0">2</div>
+                <div>
+                  <h3 class="text-sm font-bold text-slate-800">ศึกษาบทเรียน & Workshop</h3>
+                  <p class="text-xs text-slate-500 mt-0.5">ครบ 4 หัวข้อ + ส่งรูปภาพผลงาน Workshop</p>
+                </div>
+              </div>
+              <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex items-start gap-3">
+                <div class="w-9 h-9 rounded-xl bg-purple-100 text-[#6D28D9] flex items-center justify-center font-bold text-sm shrink-0">3</div>
+                <div>
+                  <h3 class="text-sm font-bold text-slate-800">ทดสอบหลังเรียน (Posttest)</h3>
+                  <p class="text-xs text-slate-500 mt-0.5">ข้อสอบ 20 ข้อ สลับข้อและสลับตัวเลือก</p>
+                </div>
+              </div>
+              <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex items-start gap-3">
+                <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-sm shrink-0">4</div>
+                <div>
+                  <h3 class="text-sm font-bold text-slate-800">รับเกียรติบัตร PDF</h3>
+                  <p class="text-xs text-slate-500 mt-0.5">ดาวน์โหลดได้ทันทีเมื่อผ่านเกณฑ์ ≥ 80%</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Login Card -->
+          <div class="lg:col-span-5">
+            <div class="bg-white rounded-3xl shadow-xl shadow-purple-900/5 border border-slate-200 p-6 sm:p-8">
+              <div class="flex items-center gap-3 mb-6">
+                <div class="w-11 h-11 rounded-2xl bg-[#6D28D9] text-white flex items-center justify-center shadow-md shadow-purple-600/30">
+                  <i data-lucide="log-in" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h3 class="text-lg font-bold text-slate-900">เข้าสู่ระบบบทเรียน</h3>
+                  <p class="text-xs text-slate-500">ใช้เลขประจำตัวนักเรียน หรือบัญชีครูผู้สอน</p>
+                </div>
+              </div>
+
+              <form id="login-form" class="space-y-4">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1.5">รหัสผู้ใช้งาน (เลขประจำตัวนักเรียน / admin)</label>
+                  <div class="relative">
+                    <i data-lucide="user" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" id="login-username" required placeholder="เช่น 67001 หรือ admin" class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#6D28D9] focus:ring-2 focus:ring-[#8B5CF6]/20 outline-none transition" />
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1.5">รหัสผ่าน</label>
+                  <div class="relative">
+                    <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input type="password" id="login-password" required placeholder="กรอกรหัสผ่าน" class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#6D28D9] focus:ring-2 focus:ring-[#8B5CF6]/20 outline-none transition" />
+                  </div>
+                </div>
+
+                <button type="submit" class="w-full py-3 rounded-xl bg-[#6D28D9] hover:bg-[#5B21B6] text-white font-semibold text-sm shadow-lg shadow-purple-600/25 transition flex items-center justify-center gap-2">
+                  <span>เข้าสู่ระบบ</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+              </form>
+
+              <!-- Quick Demo Accounts -->
+              <div class="mt-6 pt-5 border-t border-slate-100 space-y-2">
+                <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-2">บัญชีสำหรับทดลองใช้งาน (คลิกกรอกอัตโนมัติ)</p>
+
+                <button type="button" data-demo="stu1" class="demo-fill-btn w-full text-left p-2.5 rounded-xl bg-purple-50/70 hover:bg-purple-100/80 border border-purple-200/70 transition flex items-center justify-between gap-2">
+                  <div>
+                    <div class="text-xs font-bold text-[#6D28D9]">นักเรียน (เริ่มตั้งแต่ Pretest)</div>
+                    <div class="text-[11px] text-slate-600">User: <code class="font-semibold">8123</code> • Pass: <code class="font-semibold">pb08123+001</code></div>
+                  </div>
+                  <span class="text-[11px] font-semibold text-[#6D28D9] bg-white px-2.5 py-1 rounded-lg border border-purple-200">ใช้บัญชีนี้</span>
+                </button>
+
+                <button type="button" data-demo="admin" class="demo-fill-btn w-full text-left p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 transition flex items-center justify-between gap-2">
+                  <div>
+                    <div class="text-xs font-bold text-slate-800">ครูผู้สอน / Admin Dashboard</div>
+                    <div class="text-[11px] text-slate-600">User: <code class="font-semibold">Teacher</code> • Pass: <code class="font-semibold">teacher123</code></div>
+                  </div>
+                  <span class="text-[11px] font-semibold text-slate-700 bg-white px-2.5 py-1 rounded-lg border border-slate-300">ใช้บัญชีนี้</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.querySelectorAll(".demo-fill-btn").forEach((btn) => {
+        btn.onclick = () => {
+          const uInput = document.getElementById("login-username");
+          const pInput = document.getElementById("login-password");
+          if (btn.dataset.demo === "stu1") {
+            uInput.value = "67001";
+            pInput.value = "1234";
+          } else if (btn.dataset.demo === "stu2") {
+            uInput.value = "67002";
+            pInput.value = "1234";
+          } else if (btn.dataset.demo === "admin") {
+            uInput.value = CONFIG.adminUser;
+            pInput.value = CONFIG.adminPass;
+          }
+        };
+      });
+
+      document.getElementById("login-form").onsubmit = async (e) => {
+        e.preventDefault();
+        const submitBtn = e.target.querySelector('button[type="submit"]');
+        const username = document.getElementById("login-username").value.trim();
+        const password = document.getElementById("login-password").value.trim();
+
+        if (state.gsheetUrl) {
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `<span class="w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin"></span><span>กำลังซิงค์ข้อมูล...</span>`;
+          }
+          await syncFromGoogleSheets(true);
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = `<span>เข้าสู่ระบบ</span><i data-lucide="arrow-right" class="w-4 h-4"></i>`;
+            if (window.lucide) lucide.createIcons();
+          }
+        }
+
+        if (username === CONFIG.adminUser && password === CONFIG.adminPass) {
+          state.currentUser = { role: "admin", name: CONFIG.teacherName };
+          state.adminTab = "dashboard";
+          showToast(`ยินดีต้อนรับ ${CONFIG.teacherName}`, "success");
+          renderApp();
+          return;
+        }
+
+        const stu = state.students.find((s) => s.studentId === username && s.password === password);
+        if (stu) {
+          state.currentUser = { role: "student", studentId: stu.studentId };
+          state.quiz = null;
+          state.workshopDraftImage = null;
+          if (stu.pretestScore === null) {
+            state.studentStep = "pretest";
+          } else if (stu.posttestScore !== null && stu.posttestScore >= CONFIG.passingScore) {
+            state.studentStep = "certificate";
+          } else {
+            state.studentStep = "lessons";
+            if (state.lessons.length > 0) state.activeLessonId = state.lessons[0].id;
+          }
+          showToast(`ยินดีต้อนรับ ${stu.name} (${stu.classroom})`, "success");
+          renderApp();
+          return;
+        }
+
+        showToast("รหัสผู้ใช้งานหรือรหัสผ่านไม่ถูกต้อง กรุณาตรวจสอบอีกครั้ง", "error");
+      };
+    }
+
+    // =========================================================================
+    // 10. STUDENT WORKSPACE VIEW (STEPPER + DYNAMIC STEP CONTENT)
+    // =========================================================================
+    function renderStudentView(container) {
+      const stu = getCurrentStudent();
+      if (!stu) {
+        state.currentUser = null;
+        renderApp();
+        return;
+      }
+
+      const preDone = stu.pretestScore !== null;
+      const totalLessons = state.lessons.length;
+      const completedCount = (stu.completedLessons || []).filter((id) => state.lessons.some((l) => l.id === id)).length;
+      const remainingLessons = Math.max(0, totalLessons - completedCount);
+      const lessonsDone = totalLessons > 0 && remainingLessons === 0;
+      const workshopDone = Boolean(stu.workshopSubmission && stu.workshopSubmission.imageData);
+      const step2Done = lessonsDone && workshopDone;
+      const postUnlocked = preDone && lessonsDone && workshopDone;
+      const postDone = stu.posttestScore !== null;
+      const passed = postDone && stu.posttestScore >= CONFIG.passingScore;
+
+      if (state.studentStep === "posttest" && !postUnlocked) {
+        state.studentStep = preDone ? "lessons" : "pretest";
+      }
+      if (state.studentStep === "certificate" && !passed) {
+        state.studentStep = postUnlocked ? "posttest" : preDone ? "lessons" : "pretest";
+      }
+
+      const postLockSub = !preDone
+        ? "🔒 ทำ Pretest ก่อน"
+        : !lessonsDone && !workshopDone
+          ? `🔒 เหลือ ${remainingLessons} บท + ส่งภาพงาน`
+          : !lessonsDone
+            ? `🔒 เหลืออีก ${remainingLessons} บทเรียน`
+            : !workshopDone
+              ? "🔒 รอเพิ่มรูปผลงาน Workshop"
+              : "พร้อมสอบ (สลับข้อ)";
+
+      const steps = [
+        {
+          id: "pretest",
+          num: 1,
+          label: "ทดสอบก่อนเรียน",
+          sub: preDone ? `ได้ ${stu.pretestScore}/20 คะแนน` : "Pretest 20 ข้อ",
+          done: preDone,
+          unlocked: true
+        },
+        {
+          id: "lessons",
+          num: 2,
+          label: "บทเรียน & Workshop",
+          sub: preDone ? `เรียน ${completedCount}/${totalLessons} บท • ${workshopDone ? 'ส่งงานแล้ว ✓' : 'รอส่งภาพงาน'}` : "🔒 ทำ Pretest ก่อน",
+          done: step2Done,
+          unlocked: preDone
+        },
+        {
+          id: "posttest",
+          num: 3,
+          label: "ทดสอบหลังเรียน",
+          sub: postDone
+            ? `ได้ ${stu.posttestScore}/20 (${Math.round((stu.posttestScore / 20) * 100)}%)`
+            : postLockSub,
+          done: passed,
+          unlocked: postUnlocked
+        },
+        {
+          id: "certificate",
+          num: 4,
+          label: "เกียรติบัตร PDF",
+          sub: passed ? "ผ่านเกณฑ์ 80% แล้ว!" : "🔒 ต้องผ่าน ≥ 16/20",
+          done: passed,
+          unlocked: passed
+        }
+      ];
+
+      container.innerHTML = `
+        <div class="space-y-6 animate-fade-in">
+          <!-- Student Welcome & Stepper Banner -->
+          <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 mb-5 border-b border-slate-100">
+              <div>
+                <span class="text-xs font-semibold text-[#6D28D9] bg-purple-50 px-2.5 py-1 rounded-full">ผู้เรียน: ${escapeHtml(stu.classroom)} • เลขประจำตัว ${escapeHtml(stu.studentId)}</span>
+                <h2 class="text-lg sm:text-xl font-bold text-slate-900 mt-1.5">สวัสดี, ${escapeHtml(stu.name)}</h2>
+              </div>
+              <div class="flex items-center gap-2 text-xs">
+                <div class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200">
+                  <span class="text-slate-500">ก่อนเรียน:</span>
+                  <strong class="text-slate-800 ml-1">${preDone ? stu.pretestScore + "/20" : "-"}</strong>
+                </div>
+                <div class="px-3 py-2 rounded-xl ${passed ? 'bg-emerald-50 border-emerald-200' : 'bg-slate-50 border-slate-200'} border">
+                  <span class="${passed ? 'text-emerald-700' : 'text-slate-500'}">หลังเรียน:</span>
+                  <strong class="${passed ? 'text-emerald-700' : 'text-slate-800'} ml-1">${postDone ? stu.posttestScore + "/20" : "-"}</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4-Step Progress Navigation -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              ${steps.map((st) => {
+                const isActive = state.studentStep === st.id;
+                const cardCls = isActive
+                  ? "border-[#6D28D9] bg-purple-50/70 shadow-sm ring-2 ring-[#8B5CF6]/20"
+                  : st.unlocked
+                    ? "border-slate-200 bg-white hover:border-purple-300 hover:bg-slate-50/60"
+                    : "border-slate-200 bg-slate-50 opacity-75 cursor-not-allowed";
+                const badgeCls = st.done
+                  ? "bg-emerald-500 text-white"
+                  : isActive
+                    ? "bg-[#6D28D9] text-white"
+                    : st.unlocked
+                      ? "bg-purple-100 text-[#6D28D9]"
+                      : "bg-slate-200 text-slate-500";
+                return `
+                  <button type="button" data-step="${st.id}" data-unlocked="${st.unlocked}" class="stepper-btn text-left p-3.5 rounded-2xl border transition flex items-center gap-3 ${cardCls}">
+                    <div class="w-9 h-9 rounded-xl flex items-center justify-center font-bold text-sm shrink-0 ${badgeCls}">
+                      ${st.done ? `<i data-lucide="check" class="w-4 h-4"></i>` : !st.unlocked ? `<i data-lucide="lock" class="w-4 h-4"></i>` : st.num}
+                    </div>
+                    <div class="min-w-0">
+                      <div class="text-xs sm:text-sm font-bold truncate">${st.label}</div>
+                      <div class="text-[11px] truncate ${isActive ? 'text-[#6D28D9]/80' : 'text-slate-500'}">${st.sub}</div>
+                    </div>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          </div>
+
+          <!-- Dynamic Step Workspace -->
+          <div id="student-workspace"></div>
+        </div>
+      `;
+
+      document.querySelectorAll(".stepper-btn").forEach((btn) => {
+        btn.onclick = () => {
+          const target = btn.dataset.step;
+          const unlocked = btn.dataset.unlocked === "true";
+          if (!unlocked) {
+            if (target === "certificate") {
+              showToast("🔒 ต้องสอบหลังเรียนผ่านเกณฑ์ร้อยละ 80 (16/20 คะแนนขึ้นไป) ก่อนจึงจะปลดล็อกเกียรติบัตร", "warning");
+            } else if (target === "posttest") {
+              if (!preDone) {
+                showToast("🔒 กรุณาทำแบบทดสอบก่อนเรียน (Pretest) ศึกษาบทเรียน และส่งภาพผลงาน Workshop ก่อน", "warning");
+              } else if (!lessonsDone && !workshopDone) {
+                showToast(`🔒 กรุณาศึกษาบทเรียนให้ครบ (เหลือ ${remainingLessons} หัวข้อ) และเพิ่มรูปผลงานในกิจกรรมหลัก (Workshop) ก่อน`, "warning");
+              } else if (!lessonsDone) {
+                showToast(`🔒 กรุณาศึกษาและยืนยันบทเรียนให้ครบทุกหัวข้อก่อน (เหลืออีก ${remainingLessons} หัวข้อ)`, "warning");
+              } else {
+                showToast("🔒 กรุณาเพิ่มรูปภาพผลงานใน 'กิจกรรมหลัก (Workshop)' และกดส่งงานก่อนจึงจะปลดล็อกแบบทดสอบหลังเรียน", "warning");
+              }
+            } else {
+              showToast("🔒 กรุณาทำแบบทดสอบก่อนเรียน (Pretest) ให้เสร็จก่อนเพื่อปลดล็อกบทเรียน", "warning");
+            }
+            return;
+          }
+          state.quiz = null;
+          state.studentStep = target;
+          renderApp();
+        };
+      });
+
+      const workspace = document.getElementById("student-workspace");
+      if (state.studentStep === "pretest") {
+        renderQuizSection(workspace, stu, "pretest");
+      } else if (state.studentStep === "lessons") {
+        renderLessonsSection(workspace, stu);
+      } else if (state.studentStep === "posttest") {
+        renderQuizSection(workspace, stu, "posttest");
+      } else if (state.studentStep === "certificate") {
+        renderCertificateSection(workspace, stu);
+      }
+    }
+
+    // =========================================================================
+    // 11. QUIZ ENGINE (PRETEST & SHUFFLED POSTTEST - 20 QUESTIONS)
+    // =========================================================================
+    function startQuiz(mode) {
+      const baseQuestions = mode === "posttest" ? shuffleArray(QUESTION_BANK) : QUESTION_BANK.slice();
+      const prepared = baseQuestions.map((q) => {
+        const optionObjects = q.options.map((text, idx) => ({
+          text,
+          isCorrect: idx === q.answerIndex
+        }));
+        return {
+          id: q.id,
+          topic: q.topic,
+          question: q.question,
+          options: mode === "posttest" ? shuffleArray(optionObjects) : optionObjects
+        };
+      });
+
+      state.quiz = {
+        mode,
+        questions: prepared,
+        currentIdx: 0,
+        answers: {},
+        submitted: false,
+        score: 0
+      };
+      renderApp();
+    }
+
+    function renderQuizSection(container, stu, mode) {
+      const isPost = mode === "posttest";
+      const existingScore = isPost ? stu.posttestScore : stu.pretestScore;
+
+      if (!state.quiz || state.quiz.mode !== mode) {
+        const passed = isPost && existingScore !== null && existingScore >= CONFIG.passingScore;
+        container.innerHTML = `
+          <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-10 shadow-sm max-w-3xl mx-auto text-center">
+            <div class="w-16 h-16 rounded-2xl mx-auto mb-4 flex items-center justify-center ${isPost ? 'bg-purple-100 text-[#6D28D9]' : 'bg-indigo-100 text-indigo-700'}">
+              <i data-lucide="${isPost ? 'file-check-2' : 'clipboard-list'}" class="w-8 h-8"></i>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-bold text-slate-900">
+              ${isPost ? "แบบทดสอบหลังเรียน (Posttest)" : "แบบทดสอบก่อนเรียน (Pretest)"}
+            </h3>
+            <p class="text-sm text-slate-600 mt-2 max-w-xl mx-auto leading-relaxed">
+              ${isPost
+                ? "ข้อสอบชุดเดียวกับก่อนเรียนจำนวน 20 ข้อ โดยระบบจะทำการสลับลำดับข้อและสลับตัวเลือกอัตโนมัติ ต้องได้คะแนนไม่น้อยกว่าร้อยละ 80 (16/20 คะแนน) จึงจะได้รับเกียรติบัตร"
+                : "แบบทดสอบวัดพื้นฐานความรู้ก่อนศึกษาบทเรียน จำนวน 20 ข้อ ครอบคลุม 4 หัวข้อหลัก (ทำเพียง 1 ครั้งเพื่อเปรียบเทียบพัฒนาการหลังเรียน)"}
+            </p>
+
+            ${existingScore !== null ? `
+              <div class="mt-6 p-5 rounded-2xl ${passed || !isPost ? 'bg-emerald-50 border-emerald-200' : 'bg-amber-50 border-amber-200'} border max-w-md mx-auto">
+                <div class="text-xs font-semibold ${passed || !isPost ? 'text-emerald-700' : 'text-amber-800'}">
+                  ${isPost ? "ผลคะแนนสอบหลังเรียนล่าสุด" : "บันทึกผลคะแนนก่อนเรียนเรียบร้อยแล้ว"}
+                </div>
+                <div class="text-3xl font-bold ${passed || !isPost ? 'text-emerald-700' : 'text-amber-700'} mt-1">
+                  ${existingScore} / 20 <span class="text-base font-medium">(${Math.round((existingScore / 20) * 100)}%)</span>
+                </div>
+                ${isPost ? `
+                  <p class="text-xs mt-1.5 ${passed ? 'text-emerald-700' : 'text-amber-700'}">
+                    ${passed ? "🎉 ยินดีด้วย! คุณสอบผ่านเกณฑ์ร้อยละ 80 แล้ว" : "ยังไม่ถึงเกณฑ์ร้อยละ 80 (16/20) สามารถทบทวนบทเรียนและสอบใหม่ได้"}
+                  </p>
+                ` : ""}
+              </div>
+            ` : ""}
+
+            <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+              ${!isPost && existingScore !== null ? `
+                <button id="btn-go-lessons-after-pre" class="px-6 py-3 rounded-xl bg-[#6D28D9] hover:bg-[#5B21B6] text-white font-semibold text-sm shadow-md transition inline-flex items-center gap-2">
+                  <span>เข้าสู่บทเรียนออนไลน์</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+              ` : `
+                <button id="btn-start-quiz" class="px-7 py-3 rounded-xl bg-[#6D28D9] hover:bg-[#5B21B6] text-white font-semibold text-sm shadow-lg shadow-purple-600/25 transition inline-flex items-center gap-2">
+                  <i data-lucide="play" class="w-4 h-4"></i>
+                  <span>${existingScore !== null ? "ทำแบบทดสอบหลังเรียนใหม่อีกครั้ง (สลับข้อ)" : isPost ? "เริ่มทำแบบทดสอบหลังเรียน 20 ข้อ" : "เริ่มทำแบบทดสอบก่อนเรียน 20 ข้อ"}</span>
+                </button>
+              `}
+              ${passed ? `
+                <button id="btn-go-cert-now" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-md transition inline-flex items-center gap-2">
+                  <i data-lucide="award" class="w-4 h-4"></i>
+                  <span>ดูและดาวน์โหลดเกียรติบัตร PDF</span>
+                </button>
+              ` : ""}
+            </div>
+          </div>
+        `;
+
+        const startBtn = document.getElementById("btn-start-quiz");
+        if (startBtn) startBtn.onclick = () => startQuiz(mode);
+        const goLesBtn = document.getElementById("btn-go-lessons-after-pre");
+        if (goLesBtn) {
+          goLesBtn.onclick = () => {
+            state.studentStep = "lessons";
+            renderApp();
+          };
+        }
+        const goCertBtn = document.getElementById("btn-go-cert-now");
+        if (goCertBtn) {
+          goCertBtn.onclick = () => {
+            state.studentStep = "certificate";
+            renderApp();
+          };
+        }
+        return;
+      }
+
+      const qState = state.quiz;
+      const total = qState.questions.length;
+      const answeredCount = Object.keys(qState.answers).length;
+      const currentQ = qState.questions[qState.currentIdx];
+      const selectedOpt = qState.answers[qState.currentIdx];
+
+      container.innerHTML = `
+        <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-8 shadow-sm max-w-4xl mx-auto">
+          <!-- Top Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-100">
+            <div>
+              <span class="text-xs font-semibold text-[#6D28D9] bg-purple-50 px-2.5 py-1 rounded-full">${escapeHtml(currentQ.topic)}</span>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900 mt-1.5">
+                ${isPost ? "แบบทดสอบหลังเรียน (สลับข้อ)" : "แบบทดสอบก่อนเรียน"} • ข้อที่ ${qState.currentIdx + 1} / ${total}
+              </h3>
+            </div>
+            <div class="text-xs font-semibold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-xl">
+              ตอบแล้ว ${answeredCount} / ${total} ข้อ
+            </div>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mb-6">
+            <div class="h-full bg-gradient-to-r from-[#6D28D9] to-[#8B5CF6] transition-all duration-300" style="width: ${Math.round((answeredCount / total) * 100)}%"></div>
+          </div>
+
+          <!-- Question Text -->
+          <div class="mb-6">
+            <p class="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed">
+              ${qState.currentIdx + 1}. ${escapeHtml(currentQ.question)}
+            </p>
+          </div>
+
+          <!-- Options -->
+          <div class="space-y-3 mb-7">
+            ${currentQ.options.map((opt, oIdx) => {
+              const letters = ["ก", "ข", "ค", "ง"];
+              const isSelected = selectedOpt === oIdx;
+              return `
+                <button type="button" data-opt="${oIdx}" class="quiz-opt-btn w-full text-left p-4 rounded-2xl border transition flex items-start gap-3 ${isSelected ? 'border-[#6D28D9] bg-purple-50/90 ring-2 ring-[#8B5CF6]/20' : 'border-slate-200 hover:border-purple-300 hover:bg-slate-50'}">
+                  <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ${isSelected ? 'bg-[#6D28D9] text-white' : 'bg-slate-100 text-slate-600'}">
+                    ${letters[oIdx]}
+                  </span>
+                  <span class="text-sm sm:text-base text-slate-800 leading-snug pt-0.5">${escapeHtml(opt.text)}</span>
+                </button>
+              `;
+            }).join("")}
+          </div>
+
+          <!-- Question Navigator Dots -->
+          <div class="pb-5 mb-5 border-b border-slate-100">
+            <p class="text-[11px] font-semibold text-slate-400 mb-2">ข้ามไปยังข้อสอบ:</p>
+            <div class="flex flex-wrap gap-1.5">
+              ${qState.questions.map((_, idx) => {
+                const isCurr = idx === qState.currentIdx;
+                const isAns = qState.answers[idx] !== undefined;
+                const cls = isCurr
+                  ? "bg-[#6D28D9] text-white border-[#6D28D9]"
+                  : isAns
+                    ? "bg-purple-100 text-[#6D28D9] border-purple-200"
+                    : "bg-slate-50 text-slate-500 border-slate-200 hover:bg-slate-100";
+                return `<button type="button" data-jump="${idx}" class="quiz-jump-btn w-8 h-8 rounded-lg border text-xs font-bold transition ${cls}">${idx + 1}</button>`;
+              }).join("")}
+            </div>
+          </div>
+
+          <!-- Navigation Controls -->
+          <div class="flex items-center justify-between gap-3">
+            <button type="button" id="quiz-prev-btn" ${qState.currentIdx === 0 ? "disabled" : ""} class="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-700 text-sm font-semibold hover:bg-slate-50 disabled:opacity-40 transition inline-flex items-center gap-1.5">
+              <i data-lucide="chevron-left" class="w-4 h-4"></i>
+              <span>ข้อก่อนหน้า</span>
+            </button>
+
+            ${qState.currentIdx < total - 1 ? `
+              <button type="button" id="quiz-next-btn" class="px-5 py-2.5 rounded-xl bg-[#6D28D9] hover:bg-[#5B21B6] text-white text-sm font-semibold shadow-sm transition inline-flex items-center gap-1.5">
+                <span>ข้อถัดไป</span>
+                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </button>
+            ` : `
+              <button type="button" id="quiz-submit-btn" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-md transition inline-flex items-center gap-2">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                <span>ส่งคำตอบทั้งหมด</span>
+              </button>
+            `}
+          </div>
+        </div>
+      `;
+
+      document.querySelectorAll(".quiz-opt-btn").forEach((btn) => {
+        btn.onclick = () => {
+          qState.answers[qState.currentIdx] = Number(btn.dataset.opt);
+          renderApp();
+        };
+      });
+
+      document.querySelectorAll(".quiz-jump-btn").forEach((btn) => {
+        btn.onclick = () => {
+          qState.currentIdx = Number(btn.dataset.jump);
+          renderApp();
+        };
+      });
+
+      const prevBtn = document.getElementById("quiz-prev-btn");
+      if (prevBtn) {
+        prevBtn.onclick = () => {
+          if (qState.currentIdx > 0) {
+            qState.currentIdx--;
+            renderApp();
+          }
+        };
+      }
+      const nextBtn = document.getElementById("quiz-next-btn");
+      if (nextBtn) {
+        nextBtn.onclick = () => {
+          if (qState.currentIdx < total - 1) {
+            qState.currentIdx++;
+            renderApp();
+          }
+        };
+      }
+      const submitBtn = document.getElementById("quiz-submit-btn");
+      if (submitBtn) {
+        submitBtn.onclick = () => {
+          if (answeredCount < total) {
+            const firstUnanswered = qState.questions.findIndex((_, i) => qState.answers[i] === undefined);
+            showToast(`กรุณาตอบคำถามให้ครบทั้ง 20 ข้อ (ยังไม่ได้ตอบข้อที่ ${firstUnanswered + 1})`, "warning");
+            qState.currentIdx = firstUnanswered;
+            renderApp();
+            return;
+          }
+          let score = 0;
+          qState.questions.forEach((q, idx) => {
+            const chosenIdx = qState.answers[idx];
+            if (q.options[chosenIdx] && q.options[chosenIdx].isCorrect) {
+              score++;
+            }
+          });
+
+          const updatedStu = { ...stu };
+          if (mode === "pretest") {
+            updatedStu.pretestScore = score;
+            saveStudentRecord(updatedStu);
+            state.quiz = null;
+            showToast(`ส่งแบบทดสอบก่อนเรียนแล้ว ได้คะแนน ${score}/20 • ปลดล็อกบทเรียนเรียบร้อย!`, "success");
+            renderApp();
+          } else {
+            updatedStu.posttestScore = score;
+            if (score >= CONFIG.passingScore) {
+              updatedStu.passedDate = getThaiDateString();
+            }
+            saveStudentRecord(updatedStu);
+            state.quiz = null;
+            if (score >= CONFIG.passingScore) {
+              showToast(`🎉 ยินดีด้วย! สอบผ่านได้ ${score}/20 (${Math.round((score / 20) * 100)}%) ปลดล็อกเกียรติบัตรแล้ว`, "success");
+            } else {
+              showToast(`ได้คะแนน ${score}/20 (${Math.round((score / 20) * 100)}%) ยังไม่ถึงเกณฑ์ 80% ลองทบทวนและสอบใหม่อีกครั้ง`, "warning");
+            }
+            renderApp();
+          }
+        };
+      }
+    }
+
+    // =========================================================================
+    // 12. LESSONS & WORKSHOP SECTION (WITH INTERACTIVE PROMPT BUILDER & UPLOAD)
+    // =========================================================================
+    function renderLessonsSection(container, stu) {
+      const completedSet = new Set((stu.completedLessons || []).filter((id) => state.lessons.some((l) => l.id === id)));
+      const totalLessons = state.lessons.length;
+      const completedCount = completedSet.size;
+      const remainingLessons = Math.max(0, totalLessons - completedCount);
+      const allLessonsDone = totalLessons > 0 && remainingLessons === 0;
+      const workshopDone = Boolean(stu.workshopSubmission && stu.workshopSubmission.imageData);
+      const canTakePosttest = allLessonsDone && workshopDone;
+
+      const totalStageUnits = totalLessons + 1;
+      const completedStageUnits = completedCount + (workshopDone ? 1 : 0);
+      const progressPct = totalStageUnits > 0 ? Math.round((completedStageUnits / totalStageUnits) * 100) : 0;
+
+      const isWorkshop = state.activeLessonId === "workshop";
+      const activeLesson = state.lessons.find((l) => l.id === state.activeLessonId) || state.lessons[0];
+
+      container.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Left Sidebar: Lesson List + Progress Bar + Workshop -->
+          <aside class="lg:col-span-4 bg-white rounded-3xl border border-slate-200 p-4 shadow-sm lg:sticky lg:top-24">
+            <div class="px-2 pb-3 mb-3 border-b border-slate-100 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <h3 class="font-bold text-slate-900 text-sm flex items-center gap-2">
+                  <i data-lucide="book-open" class="w-4 h-4 text-[#6D28D9]"></i>
+                  <span>เนื้อหาบทเรียน & Workshop</span>
+                </h3>
+                <span class="text-xs font-semibold ${canTakePosttest ? 'text-emerald-700 bg-emerald-100' : 'text-[#6D28D9] bg-purple-50'} px-2.5 py-0.5 rounded-full">
+                  ${completedStageUnits}/${totalStageUnits} ด่าน (${progressPct}%)
+                </span>
+              </div>
+              <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                <div class="h-full transition-all duration-300 ${canTakePosttest ? 'bg-emerald-500' : 'bg-gradient-to-r from-[#6D28D9] to-[#8B5CF6]'}" style="width: ${progressPct}%"></div>
+              </div>
+              <p class="text-[11px] ${canTakePosttest ? 'text-emerald-600 font-medium' : 'text-slate-500'}">
+                ${canTakePosttest
+                  ? '✓ ผ่านครบทุกบทเรียนและส่งภาพผลงาน Workshop แล้ว!'
+                  : !allLessonsDone && !workshopDone
+                    ? `เหลือศึกษา ${remainingLessons} บทเรียน และเพิ่มรูปผลงาน Workshop`
+                    : !allLessonsDone
+                      ? `ส่งภาพ Workshop แล้ว ✓ เหลือศึกษาอีก ${remainingLessons} บทเรียน`
+                      : 'ศึกษาบทเรียนครบแล้ว ✓ เหลือเพิ่มรูปผลงาน Workshop'}
+              </p>
+            </div>
+
+            <div class="space-y-2">
+              ${state.lessons.map((les) => {
+                const isDone = completedSet.has(les.id);
+                const isCurr = !isWorkshop && activeLesson && activeLesson.id === les.id;
+                return `
+                  <button type="button" data-lesson-id="${les.id}" class="lesson-tab-btn w-full text-left p-3 rounded-2xl border transition flex items-start gap-3 ${isCurr ? 'border-[#6D28D9] bg-purple-50/80 shadow-sm' : 'border-transparent hover:bg-slate-50'}">
+                    <div class="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 mt-0.5 ${isDone ? 'bg-emerald-500 text-white' : isCurr ? 'bg-[#6D28D9] text-white' : 'bg-slate-100 text-slate-500'}">
+                      ${isDone ? `<i data-lucide="check" class="w-4 h-4"></i>` : `<span class="text-xs font-bold">${les.order}</span>`}
+                    </div>
+                    <div class="min-w-0">
+                      <div class="text-[11px] font-semibold ${isCurr ? 'text-[#6D28D9]' : 'text-slate-400'}">${escapeHtml(les.badge)} • ${escapeHtml(les.duration || '15 นาที')}</div>
+                      <div class="text-xs sm:text-sm font-bold text-slate-800 line-clamp-2 leading-snug mt-0.5">${escapeHtml(les.title)}</div>
+                    </div>
+                  </button>
+                `;
+              }).join("")}
+
+              <!-- Workshop Tab -->
+              <button type="button" data-lesson-id="workshop" class="lesson-tab-btn w-full text-left p-3 rounded-2xl border transition flex items-start gap-3 ${isWorkshop ? 'border-amber-500 bg-amber-50/90 shadow-sm' : workshopDone ? 'border-emerald-200 bg-emerald-50/40 hover:bg-emerald-50' : 'border-amber-200/70 bg-amber-50/40 hover:bg-amber-50'}">
+                <div class="w-7 h-7 rounded-lg ${workshopDone ? 'bg-emerald-500' : 'bg-amber-500'} text-white flex items-center justify-center shrink-0 mt-0.5">
+                  <i data-lucide="${workshopDone ? 'check' : 'image-plus'}" class="w-4 h-4"></i>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center justify-between gap-1">
+                    <span class="text-[11px] font-semibold ${workshopDone ? 'text-emerald-700' : 'text-amber-700'}">กิจกรรมหลัก (Workshop)</span>
+                    <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${workshopDone ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'}">
+                      ${workshopDone ? 'ส่งภาพแล้ว ✓' : 'ต้องส่งภาพ'}
+                    </span>
+                  </div>
+                  <div class="text-xs sm:text-sm font-bold text-slate-800 leading-snug mt-0.5">ปฏิบัติการสร้างสื่อกราฟิกด้วย AI</div>
+                </div>
+              </button>
+            </div>
+
+            <!-- Go to Posttest CTA -->
+            <div class="mt-4 pt-4 border-t border-slate-100">
+              <button id="btn-sidebar-posttest" class="w-full py-2.5 px-4 rounded-xl text-xs font-semibold transition flex items-center justify-center gap-2 ${canTakePosttest ? 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm' : 'bg-slate-100 text-slate-500 border border-slate-200 cursor-not-allowed'}">
+                <i data-lucide="${canTakePosttest ? 'file-check' : 'lock'}" class="w-4 h-4"></i>
+                <span>${canTakePosttest ? 'ปลดล็อกแล้ว! ไปทำแบบทดสอบหลังเรียน' : !allLessonsDone ? `แบบทดสอบหลังเรียน (เหลือ ${remainingLessons} บท)` : 'แบบทดสอบหลังเรียน (รอส่งภาพงาน)'}</span>
+              </button>
+            </div>
+          </aside>
+
+          <!-- Right Main Content Area -->
+          <section class="lg:col-span-8 bg-white rounded-3xl border border-slate-200 p-5 sm:p-8 shadow-sm">
+            ${isWorkshop ? renderWorkshopHtml(stu, allLessonsDone, remainingLessons) : activeLesson ? renderSingleLessonHtml(activeLesson, completedSet.has(activeLesson.id)) : '<p class="text-sm text-slate-500">ยังไม่มีเนื้อหาบทเรียน</p>'}
+          </section>
+        </div>
+      `;
+
+      document.querySelectorAll(".lesson-tab-btn").forEach((btn) => {
+        btn.onclick = () => {
+          state.activeLessonId = btn.dataset.lessonId;
+          renderApp();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        };
+      });
+
+      document.getElementById("btn-sidebar-posttest").onclick = () => {
+        if (!canTakePosttest) {
+          if (!allLessonsDone) {
+            showToast(`🔒 กรุณาศึกษาและยืนยันบทเรียนให้ครบทุกหัวข้อก่อน (เหลืออีก ${remainingLessons} หัวข้อ)`, "warning");
+          } else {
+            showToast("🔒 กรุณาเพิ่มรูปภาพผลงานในกิจกรรมหลัก (Workshop) และกดส่งงานก่อนจึงจะทำแบบทดสอบหลังเรียนได้", "warning");
+          }
+          return;
+        }
+        state.studentStep = "posttest";
+        state.quiz = null;
+        renderApp();
+      };
+
+      const markBtn = document.getElementById("btn-mark-lesson-complete");
+      if (markBtn && activeLesson) {
+        markBtn.onclick = () => {
+          const updatedSet = new Set(stu.completedLessons || []);
+          const wasAlreadyDone = updatedSet.has(activeLesson.id);
+          updatedSet.add(activeLesson.id);
+          const updatedStu = { ...stu, completedLessons: Array.from(updatedSet) };
+          saveStudentRecord(updatedStu);
+
+          const newCompletedCount = Array.from(updatedSet).filter((id) => state.lessons.some((l) => l.id === id)).length;
+          if (!wasAlreadyDone && newCompletedCount >= state.lessons.length) {
+            if (workshopDone) {
+              showToast("🎉 ศึกษาบทเรียนครบทุกหัวข้อแล้ว! ปลดล็อกแบบทดสอบหลังเรียน (Posttest) เรียบร้อย", "success");
+            } else {
+              showToast("✓ ศึกษาบทเรียนครบทุกหัวข้อแล้ว! ขั้นตอนถัดไป: ไปที่ 'กิจกรรมหลัก (Workshop)' เพื่อเพิ่มรูปผลงาน", "info");
+            }
+          } else {
+            showToast(`ยืนยันศึกษา "${activeLesson.badge}" ครบถ้วนแล้ว!`, "success");
+          }
+          renderApp();
+        };
+      }
+
+      const nextLesBtn = document.getElementById("btn-next-lesson");
+      if (nextLesBtn) {
+        nextLesBtn.onclick = () => {
+          const idx = state.lessons.findIndex((l) => l.id === state.activeLessonId);
+          if (idx >= 0 && idx < state.lessons.length - 1) {
+            state.activeLessonId = state.lessons[idx + 1].id;
+          } else {
+            state.activeLessonId = "workshop";
+          }
+          renderApp();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        };
+      }
+
+      bindPromptBuilderEvents();
+      bindWorkshopEvents(stu, allLessonsDone, remainingLessons);
+
+      document.querySelectorAll(".btn-copy-style").forEach((btn) => {
+        btn.onclick = () => {
+          copyTextToClipboard(btn.dataset.keyword, `คัดลอกคำสั่งสไตล์ "${btn.dataset.name}" แล้ว!`);
+        };
+      });
+
+      const workshopPostBtn = document.getElementById("btn-workshop-to-posttest");
+      if (workshopPostBtn) {
+        workshopPostBtn.onclick = () => {
+          if (!canTakePosttest) {
+            if (!workshopDone) {
+              showToast("🔒 กรุณาอัปโหลดรูปภาพผลงานและกด 'บันทึกและส่งผลงาน Workshop' ด้านบนก่อน", "warning");
+            } else {
+              showToast(`🔒 กรุณาศึกษาและยืนยันบทเรียนให้ครบทุกหัวข้อก่อน (เหลืออีก ${remainingLessons} หัวข้อ)`, "warning");
+            }
+            return;
+          }
+          state.studentStep = "posttest";
+          state.quiz = null;
+          renderApp();
+        };
+      }
+    }
+
+    function renderSingleLessonHtml(lesson, isCompleted) {
+      let interactiveHtml = "";
+
+      if (lesson.interactiveType === "composition") {
+        interactiveHtml = `
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5">
+            <h4 class="text-sm font-bold text-slate-800 mb-3 flex items-center gap-2">
+              <i data-lucide="grid" class="w-4 h-4 text-[#6D28D9]"></i>
+              <span>แผนภาพจำลองกฎสามส่วน (Rule of Thirds)</span>
+            </h4>
+            <div class="relative aspect-video max-w-md mx-auto rounded-xl overflow-hidden bg-gradient-to-br from-[#18181B] via-[#3B0764] to-[#6D28D9] border border-purple-300 shadow-inner">
+              <div class="absolute inset-0 grid grid-cols-3 grid-rows-3 pointer-events-none">
+                <div class="border-r border-b border-white/25"></div>
+                <div class="border-r border-b border-white/25"></div>
+                <div class="border-b border-white/25"></div>
+                <div class="border-r border-b border-white/25"></div>
+                <div class="border-r border-b border-white/25"></div>
+                <div class="border-b border-white/25"></div>
+                <div class="border-r border-white/25"></div>
+                <div class="border-r border-white/25"></div>
+                <div></div>
+              </div>
+              <div class="absolute left-[66.6%] top-[33.3%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
+                <div class="w-10 h-10 rounded-full bg-amber-400 border-4 border-white shadow-lg flex items-center justify-center animate-pulse">
+                  <i data-lucide="star" class="w-5 h-5 text-slate-900"></i>
+                </div>
+                <span class="mt-1 px-2 py-0.5 rounded bg-black/70 text-[10px] text-white font-semibold whitespace-nowrap">จุดเด่น (Focal Point)</span>
+              </div>
+              <div class="absolute left-4 bottom-3 text-[11px] text-purple-200 font-medium">พื้นที่ว่าง (Negative Space) สำหรับวางข้อความ</div>
+            </div>
+          </div>
+        `;
+      } else if (lesson.interactiveType === "color") {
+        interactiveHtml = `
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-4">
+            <h4 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+              <i data-lucide="palette" class="w-4 h-4 text-[#6D28D9]"></i>
+              <span>ตัวอย่างกฎสัดส่วนสี 60-30-10 ที่ใช้ในเว็บนี้</span>
+            </h4>
+            <div class="flex h-12 rounded-xl overflow-hidden border border-slate-200 shadow-sm text-xs font-bold">
+              <div class="w-[60%] bg-[#F8FAFC] text-slate-700 flex items-center justify-center border-r border-slate-200">60% พื้นหลัง (#F8FAFC)</div>
+              <div class="w-[30%] bg-[#6D28D9] text-white flex items-center justify-center">30% สีหลัก (#6D28D9)</div>
+              <div class="w-[10%] bg-[#8B5CF6] text-white flex items-center justify-center">10%</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div class="p-3 rounded-xl bg-white border border-slate-200 flex items-center gap-3">
+                <div class="flex -space-x-2">
+                  <span class="w-7 h-7 rounded-full bg-[#6D28D9] border-2 border-white"></span>
+                  <span class="w-7 h-7 rounded-full bg-amber-400 border-2 border-white"></span>
+                </div>
+                <div><strong>คู่สีตรงข้าม:</strong> ม่วง + เหลือง (โดดเด่น สะดุดตา)</div>
+              </div>
+              <div class="p-3 rounded-xl bg-white border border-slate-200 flex items-center gap-3">
+                <div class="flex -space-x-2">
+                  <span class="w-7 h-7 rounded-full bg-blue-600 border-2 border-white"></span>
+                  <span class="w-7 h-7 rounded-full bg-indigo-500 border-2 border-white"></span>
+                  <span class="w-7 h-7 rounded-full bg-purple-500 border-2 border-white"></span>
+                </div>
+                <div><strong>สีข้างเคียง:</strong> น้ำเงิน-คราม-ม่วง (กลมกลืน ทันสมัย)</div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (lesson.interactiveType === "prompt-builder") {
+        interactiveHtml = `
+          <div class="bg-purple-50/70 border border-purple-200 rounded-2xl p-5 space-y-4">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <h4 class="text-sm font-bold text-[#6D28D9] flex items-center gap-2">
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                <span>เครื่องมือฝึกประกอบคำสั่ง (Interactive Prompt Builder)</span>
+              </h4>
+              <span class="text-[11px] bg-white text-purple-700 px-2.5 py-0.5 rounded-full border border-purple-200 font-medium">ทดลองเลือกเพื่อสร้าง Prompt</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">1. ประธาน / ตัวละคร (Subject)</label>
+                <select id="pb-subject" class="w-full px-3 py-2 rounded-xl border border-purple-200 bg-white text-xs font-medium outline-none focus:border-[#6D28D9]">
+                  <option value="Cute Thai teenage animator student">นักเรียนนักสร้างสรรค์แอนิเมชันชาวไทย</option>
+                  <option value="Friendly purple robot mascot">หุ่นยนต์มาสคอตสีม่วงสุดน่ารัก</option>
+                  <option value="Young digital artist holding a glowing stylus">ศิลปินดิจิทัลรุ่นเยาว์ถือปากกาสไตลัสเรืองแสง</option>
+                  <option value="Magical white elephant spirit">ช้างเผือกวิเศษแห่งเมืองนครสวรรค์</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">2. การกระทำและฉากหลัง (Action & Setting)</label>
+                <select id="pb-action" class="w-full px-3 py-2 rounded-xl border border-purple-200 bg-white text-xs font-medium outline-none focus:border-[#6D28D9]">
+                  <option value="creating 3D animation in a modern futuristic school studio">กำลังสร้างงาน 3D Animation ในสตูดิโอโรงเรียนแห่งอนาคต</option>
+                  <option value="standing on a floating island with glowing crystals">ยืนอยู่บนเกาะลอยฟ้าท่ามกลางคริสตัลเรืองแสง</option>
+                  <option value="exploring a vibrant night market with neon signs">สำรวจตลาดกลางคืนสุดคึกคักที่มีป้ายไฟนีออน</option>
+                  <option value="presenting a holographic poster in a cozy classroom">นำเสนอโปสเตอร์โฮโลแกรมในห้องเรียนแสนอบอุ่น</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">3. สไตล์ศิลปะ (AI Art Style)</label>
+                <select id="pb-style" class="w-full px-3 py-2 rounded-xl border border-purple-200 bg-white text-xs font-medium outline-none focus:border-[#6D28D9]">
+                  <option value="3D Pixar Disney animation style">3D Pixar / Disney Animation Style</option>
+                  <option value="Studio Ghibli anime illustration style">Studio Ghibli Anime Style</option>
+                  <option value="Cyberpunk neon digital art style">Cyberpunk Neon Digital Art</option>
+                  <option value="Isometric 3D miniature diorama style">Isometric 3D Diorama Style</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">4. แสง สี และมุมมอง (Lighting & Composition)</label>
+                <select id="pb-lighting" class="w-full px-3 py-2 rounded-xl border border-purple-200 bg-white text-xs font-medium outline-none focus:border-[#6D28D9]">
+                  <option value="soft rim lighting, purple and gold color palette, rule of thirds">แสงขอบนุ่มนวล โทนสีม่วง-ทอง กฎสามส่วน</option>
+                  <option value="warm golden hour sunlight, cinematic depth of field">แสงแดดยามเย็นอบอุ่น หน้าชัดหลังเบลอแบบภาพยนตร์</option>
+                  <option value="vibrant studio lighting, clean negative space, high detail">แสงสตูดิโอคมชัด มีพื้นที่ว่างจัดวางข้อความ</option>
+                </select>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+              <div class="w-full sm:w-48">
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">5. สัดส่วนภาพ (Aspect Ratio)</label>
+                <select id="pb-ratio" class="w-full px-3 py-2 rounded-xl border border-purple-200 bg-white text-xs font-medium outline-none focus:border-[#6D28D9]">
+                  <option value="--ar 16:9">--ar 16:9 (แนวนอนวิดีโอ/ปก)</option>
+                  <option value="--ar 1:1">--ar 1:1 (สี่เหลี่ยมจัตุรัส)</option>
+                  <option value="--ar 9:16">--ar 9:16 (แนวตั้งสตอรี่/โปสเตอร์)</option>
+                </select>
+              </div>
+              <div class="flex-1 min-w-[220px]">
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">ผลลัพธ์คำสั่ง Prompt พร้อมใช้งาน:</label>
+                <div class="flex items-center gap-2">
+                  <div id="pb-output" class="flex-1 px-3 py-2 rounded-xl bg-white border border-purple-200 text-xs font-mono text-slate-800 select-all">
+                    Cute Thai teenage animator student, creating 3D animation in a modern futuristic school studio, 3D Pixar Disney animation style, soft rim lighting, purple and gold color palette, rule of thirds, --ar 16:9
+                  </div>
+                  <button type="button" id="btn-copy-pb-prompt" class="px-3.5 py-2 rounded-xl bg-[#6D28D9] hover:bg-[#5B21B6] text-white text-xs font-semibold shrink-0 transition inline-flex items-center gap-1.5">
+                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                    <span>คัดลอก</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (lesson.interactiveType === "styles") {
+        const styleCards = [
+          {
+            name: "3D Pixar / Disney Style",
+            desc: "ตัวละครน่ารัก ดวงตากลมโต พื้นผิวนุ่มนวล แสงเงาอบอุ่นมีมิติ",
+            keyword: "3D Pixar animation style, cute expressive character, soft subsurface scattering, warm cinematic lighting, 8k",
+            gradient: "from-purple-600 to-indigo-600"
+          },
+          {
+            name: "Studio Ghibli Anime Style",
+            desc: "ภาพวาดมืออบอุ่น ธรรมชาติสดใส ท้องฟ้าชวนฝันและผ่อนคลาย",
+            keyword: "Studio Ghibli anime style, hand-painted background, lush clouds, warm golden hour sunlight, nostalgic mood",
+            gradient: "from-emerald-500 to-teal-600"
+          },
+          {
+            name: "Cyberpunk Neon Art",
+            desc: "เมืองอนาคตยามค่ำคืน แสงไฟนีออนสีม่วง-ฟ้า สะท้อนเงาสุดล้ำ",
+            keyword: "Cyberpunk neon digital art, glowing purple and cyan lights, futuristic Thai city, rain reflections, rim lighting",
+            gradient: "from-fuchsia-600 to-purple-800"
+          },
+          {
+            name: "Isometric 3D Diorama",
+            desc: "ฉากจำลองมุมเฉียงด้านบน เหมาะกับห้องเรียนหรือเมืองจิ๋ว 3 มิติ",
+            keyword: "Isometric 3D miniature diorama, cute animation studio room, pastel purple and white theme, soft clay render",
+            gradient: "from-amber-500 to-orange-600"
+          }
+        ];
+
+        interactiveHtml = `
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-3">
+            <h4 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+              <i data-lucide="wand-2" class="w-4 h-4 text-[#6D28D9]"></i>
+              <span>คลังคำสั่ง AI Art Style ยอดนิยม (คลิกเพื่อคัดลอกคำสั่ง)</span>
+            </h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${styleCards.map((st) => `
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col justify-between gap-3 shadow-sm">
+                  <div>
+                    <div class="inline-block px-2.5 py-1 rounded-lg bg-gradient-to-r ${st.gradient} text-white text-xs font-bold mb-2">
+                      ${escapeHtml(st.name)}
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(st.desc)}</p>
+                    <p class="mt-2 p-2 rounded-lg bg-slate-50 border border-slate-100 text-[11px] font-mono text-slate-500">${escapeHtml(st.keyword)}</p>
+                  </div>
+                  <button type="button" data-keyword="${escapeHtml(st.keyword)}" data-name="${escapeHtml(st.name)}" class="btn-copy-style w-full py-2 rounded-xl bg-purple-50 hover:bg-[#6D28D9] text-[#6D28D9] hover:text-white text-xs font-semibold transition inline-flex items-center justify-center gap-1.5">
+                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                    <span>คัดลอกคำสั่งสไตล์นี้</span>
+                  </button>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="space-y-6 animate-fade-in">
+          <!-- Lesson Header -->
+          <div class="border-b border-slate-100 pb-5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-3 py-1 rounded-full bg-purple-100 text-[#6D28D9] text-xs font-bold">${escapeHtml(lesson.badge)}</span>
+              <span class="text-xs text-slate-500 flex items-center gap-1">
+                <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+                ${escapeHtml(lesson.duration || "15 นาที")}
+              </span>
+              ${isCompleted ? `<span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold">✓ ศึกษาบทเรียนนี้แล้ว</span>` : ""}
+            </div>
+            <h3 class="text-xl sm:text-2xl font-bold text-slate-900 mt-2">${escapeHtml(lesson.title)}</h3>
+            <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">${escapeHtml(lesson.summary)}</p>
+          </div>
+
+          <!-- Lesson Sections -->
+          <div class="space-y-4">
+            ${(lesson.sections || []).map((sec) => `
+              <div class="p-4 sm:p-5 rounded-2xl bg-slate-50/70 border border-slate-200/80 space-y-2">
+                <h4 class="text-sm sm:text-base font-bold text-slate-900">${escapeHtml(sec.heading)}</h4>
+                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line">${escapeHtml(sec.body)}</p>
+              </div>
+            `).join("")}
+          </div>
+
+          <!-- Interactive Activity / Visual Diagram -->
+          ${interactiveHtml}
+
+          <!-- Key Takeaway Box -->
+          ${lesson.keyTakeaway ? `
+            <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-purple-50 to-indigo-50 border border-purple-200 flex items-start gap-3">
+              <div class="w-9 h-9 rounded-xl bg-[#6D28D9] text-white flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="lightbulb" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <div class="text-xs font-bold text-[#6D28D9]">สรุปหัวใจสำคัญ (Key Takeaway)</div>
+                <p class="text-xs sm:text-sm text-slate-800 font-medium mt-0.5 leading-relaxed">${escapeHtml(lesson.keyTakeaway)}</p>
+              </div>
+            </div>
+          ` : ""}
+
+          <!-- Bottom Completion & Navigation Bar -->
+          <div class="pt-5 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <button type="button" id="btn-mark-lesson-complete" class="w-full sm:w-auto px-5 py-3 rounded-xl text-sm font-semibold transition inline-flex items-center justify-center gap-2 ${isCompleted ? 'bg-emerald-100 text-emerald-800 border border-emerald-200' : 'bg-[#6D28D9] hover:bg-[#5B21B6] text-white shadow-md shadow-purple-600/20'}">
+              <i data-lucide="${isCompleted ? 'check-circle-2' : 'check-square'}" class="w-4 h-4"></i>
+              <span>${isCompleted ? 'ศึกษาบทเรียนนี้ครบถ้วนแล้ว ✓' : 'ยืนยันศึกษาบทเรียนนี้ครบถ้วนแล้ว'}</span>
+            </button>
+
+            <button type="button" id="btn-next-lesson" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold transition inline-flex items-center justify-center gap-2">
+              <span>หัวข้อถัดไป</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function bindPromptBuilderEvents() {
+      const subEl = document.getElementById("pb-subject");
+      const actEl = document.getElementById("pb-action");
+      const styEl = document.getElementById("pb-style");
+      const ligEl = document.getElementById("pb-lighting");
+      const ratEl = document.getElementById("pb-ratio");
+      const outEl = document.getElementById("pb-output");
+      const copyBtn = document.getElementById("btn-copy-pb-prompt");
+
+      if (!subEl || !outEl) return;
+
+      const updatePromptOutput = () => {
+        outEl.textContent = `${subEl.value}, ${actEl.value}, ${styEl.value}, ${ligEl.value}, ${ratEl.value}`;
+      };
+
+      [subEl, actEl, styEl, ligEl, ratEl].forEach((el) => {
+        if (el) el.onchange = updatePromptOutput;
+      });
+
+      if (copyBtn) {
+        copyBtn.onclick = () => {
+          copyTextToClipboard(outEl.textContent.trim(), "คัดลอกคำสั่ง Prompt ที่สร้างเรียบร้อยแล้ว!");
+        };
+      }
+    }
+
+    // Workshop Step-by-Step Guide + Image Upload Submission
+    function renderWorkshopHtml(stu, allLessonsDone = false, remainingLessons = 0) {
+      const existingSub = stu.workshopSubmission || null;
+      const previewImage = state.workshopDraftImage || (existingSub ? existingSub.imageData : null);
+      const workshopDone = Boolean(existingSub && existingSub.imageData);
+      const canTakePosttest = allLessonsDone && workshopDone;
+
+      const steps = [
+        {
+          step: "ขั้นตอนที่ 1",
+          title: "วางแผนแนวคิดและโครงร่าง (Concept & Layout)",
+          desc: "กำหนดหัวข้อสื่อกราฟิก (เช่น โปสเตอร์ประชาสัมพันธ์ชมรมแอนิเมชัน หรือหน้าปกคลิปแนะนำโรงเรียนพระบางวิทยา) ร่างตำแหน่งจุดเด่นตามกฎสามส่วน (Rule of Thirds) และเว้นพื้นที่ว่างสำหรับวางข้อความ"
+        },
+        {
+          step: "ขั้นตอนที่ 2",
+          title: "กำหนดชุดสี 60-30-10 และเลือก AI Art Style",
+          desc: "เลือกโทนสีให้ตรงกับอารมณ์ของงาน เช่น โทนม่วง-ขาว-เหลือง (คู่สีตรงข้าม) เพื่อความทันสมัยและโดดเด่น จากนั้นเลือกสไตล์ภาพที่ต้องการ เช่น 3D Pixar Style หรือ Isometric 3D"
+        },
+        {
+          step: "ขั้นตอนที่ 3",
+          title: "เขียน Prompt และสร้างภาพด้วยเครื่องมือ AI ออนไลน์",
+          desc: "นำโครงสร้าง Prompt 5 ส่วนจากบทที่ 3 ไปสร้างภาพในเครื่องมือ AI ฟรี เช่น Microsoft Designer (Bing Image Creator), Canva Magic Media หรือ Leonardo.ai พร้อมระบุ Aspect Ratio ให้ตรงกับขนาดชิ้นงาน"
+        },
+        {
+          step: "ขั้นตอนที่ 4",
+          title: "ปรับแต่งองค์ประกอบศิลป์และจัดวางข้อความ",
+          desc: "นำภาพที่ได้จาก AI เข้าโปรแกรม Canva หรือ Photopea ตรวจสอบความเรียบร้อย ลบจุดผิดเพี้ยน ใส่ข้อความหัวข้อหลัก-รองตามหลัก Visual Hierarchy (ฟอนต์อ่านง่าย คอนทราสต์ชัดระหว่างข้อความกับพื้นหลัง)"
+        },
+        {
+          step: "ขั้นตอนที่ 5",
+          title: "ส่งออกชิ้นงาน (Export) และอัปโหลดรูปภาพส่งงานด้านล่าง",
+          desc: "บันทึกภาพเป็นไฟล์ PNG หรือ JPG แล้วอัปโหลดรูปภาพผลงานลงในแบบฟอร์มด้านล่างเพื่อผ่านด่านเข้าสู่แบบทดสอบหลังเรียน"
+        }
+      ];
+
+      return `
+        <div class="space-y-6 animate-fade-in">
+          <div class="border-b border-slate-100 pb-5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">กิจกรรมหลัก (Workshop)</span>
+              ${workshopDone ? `<span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold">✓ ส่งผลงานเรียบร้อยแล้ว (${escapeHtml(existingSub.submittedAt || '')})</span>` : `<span class="px-3 py-1 rounded-full bg-purple-100 text-[#6D28D9] text-xs font-bold">ด่านบังคับก่อนทำ Posttest</span>`}
+            </div>
+            <h3 class="text-xl sm:text-2xl font-bold text-slate-900 mt-2">ปฏิบัติการสร้างสื่อกราฟิกโดยใช้เครื่องมือสร้างสื่ออัจฉริยะและการปรับแต่งองค์ประกอบศิลป์</h3>
+            <p class="text-sm text-slate-600 mt-1.5">
+              <strong>เป้าหมาย:</strong> ประยุกต์ใช้ปัญญาประดิษฐ์ในการผลิตสื่อกราฟิกที่ถูกต้องตามหลักการออกแบบ
+            </p>
+          </div>
+
+          <div class="space-y-3.5">
+            ${steps.map((s, idx) => `
+              <div class="p-4 sm:p-5 rounded-2xl border border-slate-200 bg-slate-50/60 flex items-start gap-4">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#6D28D9] to-[#8B5CF6] text-white font-bold flex items-center justify-center shrink-0 shadow-sm">
+                  ${idx + 1}
+                </div>
+                <div>
+                  <div class="text-[11px] font-bold text-[#6D28D9]">${s.step}</div>
+                  <h4 class="text-sm sm:text-base font-bold text-slate-900 mt-0.5">${s.title}</h4>
+                  <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${s.desc}</p>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+
+          <!-- ==================== WORKSHOP IMAGE SUBMISSION CARD ==================== -->
+          <div class="rounded-3xl border-2 ${workshopDone ? 'border-emerald-300 bg-emerald-50/30' : 'border-purple-300 bg-purple-50/40'} p-5 sm:p-6 space-y-5">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h4 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+                  <i data-lucide="image-plus" class="w-5 h-5 text-[#6D28D9]"></i>
+                  <span>ส่งผลงานภาพกราฟิก Workshop ของฉัน</span>
+                </h4>
+                <p class="text-xs text-slate-600 mt-0.5">
+                  อัปโหลดภาพชิ้นงานที่สร้างด้วย AI และปรับแต่งองค์ประกอบศิลป์แล้ว เพื่อผ่านด่านไปทำแบบทดสอบหลังเรียน
+                </p>
+              </div>
+              ${workshopDone ? `<span class="px-3 py-1 rounded-full bg-emerald-600 text-white text-xs font-bold shrink-0">ผ่านด่านแล้ว ✓</span>` : ''}
+            </div>
+
+            <form id="workshop-submit-form" class="space-y-4">
+              <!-- Image Upload Dropzone & Preview -->
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5">1. รูปภาพผลงานกราฟิก <span class="text-rose-500">*</span></label>
+                <input type="file" id="workshop-file-input" accept="image/*" class="hidden" />
+
+                ${previewImage ? `
+                  <div class="relative rounded-2xl overflow-hidden border border-slate-200 bg-slate-900 shadow-inner">
+                    <img src="${previewImage}" alt="ตัวอย่างผลงาน Workshop" onerror="this.src='https://placehold.co/800x450/6D28D9/FFFFFF?text=Workshop+Preview'" class="w-full max-h-80 object-contain mx-auto bg-slate-900" />
+                    <div class="p-3 bg-white border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                      <span class="text-xs font-medium text-emerald-700 flex items-center gap-1.5">
+                        <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                        <span>${state.workshopDraftImage ? 'เลือกรูปภาพใหม่พร้อมบันทึกแล้ว' : 'รูปภาพผลงานที่บันทึกไว้ในระบบ'}</span>
+                      </span>
+                      <div class="flex items-center gap-2">
+                        <button type="button" id="btn-change-workshop-img" class="px-3 py-1.5 rounded-xl bg-purple-100 hover:bg-[#6D28D9] text-[#6D28D9] hover:text-white text-xs font-semibold transition inline-flex items-center gap-1.5">
+                          <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                          <span>เปลี่ยนรูปภาพ</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                ` : `
+                  <div id="workshop-dropzone" class="border-2 border-dashed border-purple-300 hover:border-[#6D28D9] bg-white hover:bg-purple-50/50 rounded-2xl p-6 sm:p-8 text-center cursor-pointer transition">
+                    <div class="w-12 h-12 rounded-2xl bg-purple-100 text-[#6D28D9] flex items-center justify-center mx-auto mb-3">
+                      <i data-lucide="upload-cloud" class="w-6 h-6"></i>
+                    </div>
+                    <p class="text-sm font-bold text-slate-800">คลิกเพื่อเลือกรูปภาพผลงาน หรือลากไฟล์มาวางที่นี่</p>
+                    <p class="text-xs text-slate-500 mt-1">รองรับไฟล์ภาพ JPG, PNG, WEBP (ระบบจะปรับขนาดอัตโนมัติให้เหมาะสม)</p>
+                  </div>
+                `}
+              </div>
+
+              <!-- Work Title -->
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5">2. ชื่อผลงานกราฟิก <span class="text-rose-500">*</span></label>
+                <input type="text" id="workshop-work-title" required value="${escapeHtml(existingSub ? existingSub.title : '')}" placeholder="เช่น โปสเตอร์แนะนำรายวิชาสร้างสรรค์สื่อ Animation" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm outline-none focus:border-[#6D28D9] focus:ring-2 focus:ring-[#8B5CF6]/20" />
+              </div>
+
+              <!-- Prompt & Design Concept Note -->
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5">3. คำสั่ง Prompt และหลักการออกแบบที่ใช้ (เช่น กฎสามส่วน / ทฤษฎีสี / สไตล์ AI)</label>
+                <textarea id="workshop-prompt-note" rows="2" placeholder="ระบุคำสั่ง Prompt ที่ใช้ หรืออธิบายการจัดองค์ประกอบศิลป์และโทนสี..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm outline-none focus:border-[#6D28D9] focus:ring-2 focus:ring-[#8B5CF6]/20">${escapeHtml(existingSub ? (existingSub.promptNote || '') : '')}</textarea>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <span class="text-[11px] text-slate-500">
+                  * ระบบจะส่งผลงานให้ ครูหทัยชนก ตระกูลจำลอง ตรวจสอบในหน้า Admin
+                </span>
+                <button type="submit" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#6D28D9] hover:bg-[#5B21B6] text-white font-semibold text-sm shadow-md shadow-purple-600/20 transition inline-flex items-center justify-center gap-2">
+                  <i data-lucide="save" class="w-4 h-4"></i>
+                  <span>${workshopDone ? 'อัปเดตผลงาน Workshop' : 'บันทึกและส่งผลงาน Workshop เพื่อผ่านด่าน'}</span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Posttest Unlock Status Banner -->
+          <div class="${canTakePosttest ? 'bg-emerald-50 border-emerald-200' : 'bg-amber-50 border-amber-200'} border rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+              <h5 class="font-bold ${canTakePosttest ? 'text-emerald-800' : 'text-amber-900'} text-sm">
+                ${canTakePosttest
+                  ? '🎉 ผ่านครบทุกด่านแล้ว! พร้อมทำแบบทดสอบหลังเรียน'
+                  : workshopDone && !allLessonsDone
+                    ? 'ส่งรูปผลงาน Workshop เรียบร้อยแล้ว! เหลือศึกษาบทเรียนให้ครบ'
+                    : 'ยังไม่ปลดล็อกแบบทดสอบหลังเรียน'}
+              </h5>
+              <p class="text-xs ${canTakePosttest ? 'text-emerald-700' : 'text-amber-800'} mt-0.5">
+                ${canTakePosttest
+                  ? 'คุณศึกษาบทเรียนครบทุกหัวข้อและส่งรูปภาพผลงาน Workshop แล้ว ทำแบบทดสอบหลังเรียน 20 ข้อ ให้ผ่านร้อยละ 80 เพื่อรับเกียรติบัตร PDF'
+                  : !workshopDone
+                    ? 'กรุณาเพิ่มรูปภาพผลงานและกด "บันทึกและส่งผลงาน Workshop เพื่อผ่านด่าน" ด้านบนก่อน'
+                    : `กรุณากลับไปศึกษาและกดยืนยันบทเรียนให้ครบทุกหัวข้อก่อน (เหลืออีก ${remainingLessons} หัวข้อ)`}
+              </p>
+            </div>
+            <button id="btn-workshop-to-posttest" class="px-5 py-2.5 rounded-xl text-sm font-semibold shadow-sm transition shrink-0 inline-flex items-center gap-2 ${canTakePosttest ? 'bg-emerald-600 hover:bg-emerald-700 text-white' : 'bg-slate-200 text-slate-500 cursor-not-allowed'}">
+              <i data-lucide="${canTakePosttest ? 'file-check' : 'lock'}" class="w-4 h-4"></i>
+              <span>${canTakePosttest ? 'ไปทำแบบทดสอบหลังเรียน' : !workshopDone ? 'ล็อกอยู่ (รอส่งภาพงาน)' : `ล็อกอยู่ (เหลือ ${remainingLessons} บท)`}</span>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function bindWorkshopEvents(stu, allLessonsDone, remainingLessons) {
+      const fileInput = document.getElementById("workshop-file-input");
+      const dropzone = document.getElementById("workshop-dropzone");
+      const changeBtn = document.getElementById("btn-change-workshop-img");
+      const form = document.getElementById("workshop-submit-form");
+      if (!fileInput || !form) return;
+
+      const handleImageSelection = async (file) => {
+        if (!file) return;
+        try {
+          const compressedDataUrl = await compressImageFile(file, 560, 0.68);
+          state.workshopDraftImage = compressedDataUrl;
+          showToast("โหลดรูปภาพผลงานสำเร็จ! กรอกชื่อผลงานและกดบันทึกเพื่อส่งงาน", "info");
+          renderApp();
+        } catch (err) {
+          showToast(err.message || "ไม่สามารถอัปโหลดรูปภาพได้", "error");
+        }
+      };
+
+      if (dropzone) {
+        dropzone.onclick = () => fileInput.click();
+        dropzone.ondragover = (e) => {
+          e.preventDefault();
+          dropzone.classList.add("border-[#6D28D9]", "bg-purple-50");
+        };
+        dropzone.ondragleave = () => {
+          dropzone.classList.remove("border-[#6D28D9]", "bg-purple-50");
+        };
+        dropzone.ondrop = (e) => {
+          e.preventDefault();
+          dropzone.classList.remove("border-[#6D28D9]", "bg-purple-50");
+          const file = e.dataTransfer && e.dataTransfer.files ? e.dataTransfer.files[0] : null;
+          handleImageSelection(file);
+        };
+      }
+
+      if (changeBtn) {
+        changeBtn.onclick = () => fileInput.click();
+      }
+
+      fileInput.onchange = (e) => {
+        const file = e.target.files ? e.target.files[0] : null;
+        handleImageSelection(file);
+      };
+
+      form.onsubmit = (e) => {
+        e.preventDefault();
+        const existingSub = stu.workshopSubmission || null;
+        const finalImage = state.workshopDraftImage || (existingSub ? existingSub.imageData : null);
+        if (!finalImage) {
+          showToast("กรุณาเพิ่มรูปภาพผลงานกราฟิกก่อนกดส่งงาน", "warning");
+          return;
+        }
+        const title = document.getElementById("workshop-work-title").value.trim();
+        const promptNote = document.getElementById("workshop-prompt-note").value.trim();
+
+        const updatedStu = {
+          ...stu,
+          workshopSubmission: {
+            imageData: finalImage,
+            title,
+            promptNote,
+            submittedAt: getThaiDateString()
+          }
+        };
+        saveStudentRecord(updatedStu);
+        state.workshopDraftImage = null;
+
+        if (allLessonsDone) {
+          showToast("🎉 ส่งผลงาน Workshop เรียบร้อยแล้ว! ปลดล็อกแบบทดสอบหลังเรียน (Posttest) แล้ว", "success");
+        } else {
+          showToast(`✓ บันทึกผลงาน Workshop เรียบร้อย! กรุณาศึกษาบทเรียนที่เหลืออีก ${remainingLessons} หัวข้อเพื่อปลดล็อก Posttest`, "success");
+        }
+        renderApp();
+      };
+    }
+
+    // =========================================================================
+    // 13. CERTIFICATE VIEW & THAI-SAFE A4 LANDSCAPE PDF GENERATOR
+    // =========================================================================
+    function buildCertificateMarkup(stu, forPdf = false) {
+      const pct = Math.round(((stu.posttestScore || 0) / 20) * 100);
+      const dateStr = stu.passedDate || getThaiDateString();
+      const certNo = `PBW-ANI-2569-${stu.studentId}`;
+
+      return `
+        <div class="cert-frame ${forPdf ? 'w-[1123px] h-[794px] p-10' : 'w-full p-5 sm:p-10 rounded-2xl'} border-[10px] border-[#6D28D9] shadow-xl flex flex-col justify-between text-center relative overflow-hidden">
+          <div class="absolute inset-3 border-2 border-amber-400/80 pointer-events-none rounded-lg"></div>
+          <div class="absolute top-0 left-0 w-24 h-24 bg-[#8B5CF6]/10 rounded-br-full pointer-events-none"></div>
+          <div class="absolute bottom-0 right-0 w-24 h-24 bg-[#6D28D9]/10 rounded-tl-full pointer-events-none"></div>
+
+          <!-- Top Header -->
+          <div class="relative z-10 space-y-1.5 pt-2">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-[#6D28D9] to-[#8B5CF6] text-white flex items-center justify-center shadow-md mb-2">
+              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+            </div>
+            <h2 class="text-xl sm:text-3xl font-bold text-[#6D28D9] tracking-wide">${escapeHtml(CONFIG.schoolName)}</h2>
+            <p class="text-xs sm:text-sm font-medium text-slate-600">${escapeHtml(CONFIG.affiliation)}</p>
+            <p class="text-xs font-medium text-purple-700">${escapeHtml(CONFIG.subjectGroup)}</p>
+            <div class="w-40 h-1 cert-gold-line mx-auto rounded-full mt-2"></div>
+          </div>
+
+          <!-- Body -->
+          <div class="relative z-10 my-4 sm:my-6 space-y-2.5">
+            <p class="text-xs sm:text-sm text-slate-500">ขอมอบเกียรติบัตรฉบับนี้เพื่อแสดงว่า</p>
+            <h3 class="text-2xl sm:text-4xl font-bold text-slate-900">${escapeHtml(stu.name)}</h3>
+            <p class="text-xs sm:text-sm font-semibold text-slate-600">
+              เลขประจำตัวนักเรียน ${escapeHtml(stu.studentId)} • ชั้นมัธยมศึกษาปีที่ ${escapeHtml(stu.classroom.replace("ม.", ""))}
+            </p>
+            <p class="text-xs sm:text-base text-slate-700 max-w-2xl mx-auto leading-relaxed pt-1">
+              ได้ผ่านการศึกษาบทเรียนออนไลน์และผ่านเกณฑ์การประเมินผล รายวิชา <strong class="text-[#6D28D9]">${escapeHtml(CONFIG.courseName)}</strong>
+              ด้วยคะแนนสอบหลังเรียน <strong>${stu.posttestScore}/20 คะแนน (ร้อยละ ${pct})</strong>
+            </p>
+            <p class="text-xs text-slate-500">ให้ไว้ ณ วันที่ ${escapeHtml(dateStr)}</p>
+          </div>
+
+          <!-- Signature Footer -->
+          <div class="relative z-10 flex flex-col sm:flex-row items-center justify-between gap-4 px-4 sm:px-12 pb-2">
+            <div class="text-[11px] text-slate-400 text-left">
+              <div>เลขที่เกียรติบัตร: ${escapeHtml(certNo)}</div>
+              <div>ตรวจสอบผ่านระบบ LMS โรงเรียนพระบางวิทยา</div>
+            </div>
+            <div class="text-center">
+              <div class="text-base italic font-semibold text-[#6D28D9] mb-1">หทัยชนก ตระกูลจำลอง</div>
+              <div class="w-48 h-px bg-slate-400 mx-auto mb-1"></div>
+              <div class="text-xs sm:text-sm font-bold text-slate-800">(${escapeHtml(CONFIG.teacherName)})</div>
+              <div class="text-[11px] text-slate-500">ครูผู้สอน รายวิชา${escapeHtml(CONFIG.courseName)}</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCertificateSection(container, stu) {
+      container.innerHTML = `
+        <div class="space-y-6 animate-fade-in">
+          <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                <i data-lucide="award" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <h3 class="text-base sm:text-lg font-bold text-slate-900">ยินดีด้วย! คุณได้รับเกียรติบัตรเรียบร้อยแล้ว</h3>
+                <p class="text-xs text-slate-500">คลิกปุ่มด้านขวาเพื่อดาวน์โหลดไฟล์เกียรติบัตร PDF ขนาด A4 แนวนอน</p>
+              </div>
+            </div>
+            <button id="btn-download-cert-pdf" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#6D28D9] hover:bg-[#5B21B6] text-white font-semibold text-sm shadow-lg shadow-purple-600/25 transition inline-flex items-center justify-center gap-2">
+              <i data-lucide="download" class="w-4 h-4"></i>
+              <span>ดาวน์โหลดเกียรติบัตร (PDF)</span>
+            </button>
+          </div>
+
+          <div class="max-w-4xl mx-auto">
+            ${buildCertificateMarkup(stu, false)}
+          </div>
+        </div>
+      `;
+
+      document.getElementById("btn-download-cert-pdf").onclick = async () => {
+        const btn = document.getElementById("btn-download-cert-pdf");
+        const origHtml = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = `<span class="w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin"></span><span>กำลังสร้างไฟล์ PDF...</span>`;
+
+        try {
+          const sandbox = document.getElementById("pdf-render-sandbox");
+          sandbox.innerHTML = buildCertificateMarkup(stu, true);
+          await new Promise((r) => setTimeout(r, 150));
+
+          const canvas = await html2canvas(sandbox.firstElementChild, {
+            scale: 2,
+            useCORS: true,
+            backgroundColor: "#ffffff"
+          });
+          const imgData = canvas.toDataURL("image/png");
+          const { jsPDF } = window.jspdf;
+          const pdf = new jsPDF({ orientation: "landscape", unit: "mm", format: "a4" });
+          pdf.addImage(imgData, "PNG", 0, 0, 297, 210);
+          pdf.save(`Certificate_${stu.studentId}_Animation.pdf`);
+          sandbox.innerHTML = "";
+          showToast("ดาวน์โหลดไฟล์เกียรติบัตร PDF สำเร็จ!", "success");
+        } catch (err) {
+          console.error(err);
+          showToast("เกิดข้อผิดพลาดในการสร้างไฟล์ PDF กรุณาลองใหม่อีกครั้ง", "error");
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = origHtml;
+          if (window.lucide) lucide.createIcons();
+        }
+      };
+    }
+
+    // =========================================================================
+    // 14. ADMIN DASHBOARD, LESSON CMS, STUDENT MANAGEMENT & GOOGLE SHEETS
+    // =========================================================================
+    function renderAdminView(container) {
+      container.innerHTML = `
+        <div class="space-y-6 animate-fade-in">
+          <!-- Admin Top Navigation Tabs -->
+          <div class="bg-white rounded-3xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-2">
+                <i data-lucide="shield-check" class="w-5 h-5 text-[#6D28D9]"></i>
+                <span>ระบบจัดการบทเรียนและรายงานผล (Admin)</span>
+              </h2>
+              <p class="text-xs text-slate-500 mt-0.5">${escapeHtml(CONFIG.schoolName)} • รายวิชา ${escapeHtml(CONFIG.courseName)}</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button data-admin-tab="dashboard" class="admin-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition inline-flex items-center gap-1.5 ${state.adminTab === 'dashboard' ? 'bg-[#6D28D9] text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+                <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+                <span>Dashboard สรุปผล</span>
+              </button>
+              <button data-admin-tab="lessons" class="admin-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition inline-flex items-center gap-1.5 ${state.adminTab === 'lessons' ? 'bg-[#6D28D9] text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+                <i data-lucide="book-open-check" class="w-4 h-4"></i>
+                <span>จัดการบทเรียน (${state.lessons.length})</span>
+              </button>
+              <button data-admin-tab="students" class="admin-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition inline-flex items-center gap-1.5 ${state.adminTab === 'students' ? 'bg-[#6D28D9] text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+                <i data-lucide="users" class="w-4 h-4"></i>
+                <span>จัดการนักเรียน (${state.students.length})</span>
+              </button>
+              <button data-admin-tab="sheets" class="admin-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition inline-flex items-center gap-1.5 ${state.adminTab === 'sheets' ? 'bg-[#6D28D9] text-white shadow-sm' : state.gsheetUrl ? 'bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100' : 'bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100'}">
+                <i data-lucide="database" class="w-4 h-4"></i>
+                <span>${state.gsheetUrl ? 'Google Sheets ✓' : 'เชื่อมต่อ Google Sheets'}</span>
+              </button>
+              ${state.gsheetUrl ? `
+                <button id="btn-admin-sync-now" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition inline-flex items-center gap-1.5" title="ดึงคะแนนและผลงานล่าสุดของนักเรียนทั้งหมด">
+                  <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                  <span>อัปเดตข้อมูลล่าสุด</span>
+                </button>
+              ` : ''}
+            </div>
+          </div>
+
+          <div id="admin-tab-content"></div>
+        </div>
+      `;
+
+      document.querySelectorAll(".admin-tab-btn").forEach((btn) => {
+        btn.onclick = () => {
+          state.adminTab = btn.dataset.adminTab;
+          destroyCharts();
+          renderApp();
+        };
+      });
+
+      const syncNowBtn = document.getElementById("btn-admin-sync-now");
+      if (syncNowBtn) {
+        syncNowBtn.onclick = async () => {
+          await syncFromGoogleSheets(false);
+          destroyCharts();
+          renderApp();
+        };
+      }
+
+      const tabContent = document.getElementById("admin-tab-content");
+      if (state.adminTab === "dashboard") {
+        renderAdminDashboard(tabContent);
+      } else if (state.adminTab === "lessons") {
+        renderAdminLessons(tabContent);
+      } else if (state.adminTab === "sheets") {
+        renderAdminSheetsSettings(tabContent);
+      } else {
+        renderAdminStudents(tabContent);
+      }
+    }
+
+    function renderAdminDashboard(container) {
+      const allClassrooms = getAllClassrooms();
+      if (state.adminClassFilter !== "ALL" && !allClassrooms.includes(state.adminClassFilter)) {
+        state.adminClassFilter = "ALL";
+      }
+
+      const filtered = state.adminClassFilter === "ALL"
+        ? state.students
+        : state.students.filter((s) => normalizeClassroom(s.classroom) === state.adminClassFilter);
+
+      const totalStu = filtered.length;
+      const preList = filtered.filter((s) => s.pretestScore !== null);
+      const postList = filtered.filter((s) => s.posttestScore !== null);
+      const passedList = postList.filter((s) => s.posttestScore >= CONFIG.passingScore);
+      const failedList = postList.filter((s) => s.posttestScore < CONFIG.passingScore);
+      const inProgressCount = totalStu - postList.length;
+
+      const avgPre = preList.length ? (preList.reduce((a, b) => a + b.pretestScore, 0) / preList.length).toFixed(1) : "0.0";
+      const avgPost = postList.length ? (postList.reduce((a, b) => a + b.posttestScore, 0) / postList.length).toFixed(1) : "0.0";
+      const passRate = totalStu ? Math.round((passedList.length / totalStu) * 100) : 0;
+
+      const classStats = allClassrooms.map((cls) => {
+        const list = state.students.filter((s) => normalizeClassroom(s.classroom) === cls);
+        const pre = list.filter((s) => s.pretestScore !== null);
+        const post = list.filter((s) => s.posttestScore !== null);
+        const pass = post.filter((s) => s.posttestScore >= CONFIG.passingScore);
+        return {
+          classroom: cls,
+          total: list.length,
+          preCount: pre.length,
+          postCount: post.length,
+          passCount: pass.length,
+          avgPre: pre.length ? Number((pre.reduce((a, b) => a + b.pretestScore, 0) / pre.length).toFixed(1)) : 0,
+          avgPost: post.length ? Number((post.reduce((a, b) => a + b.posttestScore, 0) / post.length).toFixed(1)) : 0
+        };
+      });
+
+      const overallTotal = state.students.length;
+      const overallPreList = state.students.filter((s) => s.pretestScore !== null);
+      const overallPostList = state.students.filter((s) => s.posttestScore !== null);
+      const overallPassCount = overallPostList.filter((s) => s.posttestScore >= CONFIG.passingScore).length;
+      const overallAvgPre = overallPreList.length ? (overallPreList.reduce((a, b) => a + b.pretestScore, 0) / overallPreList.length).toFixed(1) : "0.0";
+      const overallAvgPost = overallPostList.length ? (overallPostList.reduce((a, b) => a + b.posttestScore, 0) / overallPostList.length).toFixed(1) : "0.0";
+
+      container.innerHTML = `
+        <div class="space-y-6">
+          <!-- Classroom Filter & Export CSV -->
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-semibold text-slate-500">เลือกดูข้อมูล (${allClassrooms.length} ห้อง):</span>
+              <button data-cls="ALL" class="cls-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition ${state.adminClassFilter === 'ALL' ? 'bg-[#6D28D9] text-white border-[#6D28D9]' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'}">ภาพรวมทุกห้องเรียน</button>
+              ${allClassrooms.map((cls) => `
+                <button data-cls="${escapeHtml(cls)}" class="cls-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition ${state.adminClassFilter === cls ? 'bg-[#6D28D9] text-white border-[#6D28D9]' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'}">ห้อง ${escapeHtml(cls)}</button>
+              `).join("")}
+            </div>
+            <button id="btn-export-csv" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm transition inline-flex items-center gap-1.5">
+              <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+              <span>ส่งออกรายงาน CSV</span>
+            </button>
+          </div>
+
+          <!-- KPI Cards -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+              <div class="text-xs text-slate-500 font-medium">นักเรียนทั้งหมด</div>
+              <div class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">${totalStu} <span class="text-xs font-normal text-slate-400">คน</span></div>
+              <div class="text-[11px] text-purple-600 mt-1">ทำ Pretest แล้ว ${preList.length} คน</div>
+            </div>
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+              <div class="text-xs text-slate-500 font-medium">เฉลี่ยก่อนเรียน (Pretest)</div>
+              <div class="text-2xl sm:text-3xl font-bold text-indigo-600 mt-1">${avgPre} <span class="text-xs font-normal text-slate-400">/ 20</span></div>
+              <div class="text-[11px] text-slate-400 mt-1">จากผู้เข้าสอบ ${preList.length} คน</div>
+            </div>
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+              <div class="text-xs text-slate-500 font-medium">เฉลี่ยหลังเรียน (Posttest)</div>
+              <div class="text-2xl sm:text-3xl font-bold text-[#6D28D9] mt-1">${avgPost} <span class="text-xs font-normal text-slate-400">/ 20</span></div>
+              <div class="text-[11px] text-emerald-600 font-medium mt-1">พัฒนาการ +${(Number(avgPost) - Number(avgPre)).toFixed(1)} คะแนน</div>
+            </div>
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+              <div class="text-xs text-slate-500 font-medium">ผ่านเกณฑ์ ≥ 80% (เกียรติบัตร)</div>
+              <div class="text-2xl sm:text-3xl font-bold text-emerald-600 mt-1">${passedList.length} <span class="text-xs font-normal text-slate-400">คน (${passRate}%)</span></div>
+              <div class="text-[11px] text-slate-400 mt-1">กำลังเรียน ${inProgressCount} • รอสอบซ่อม ${failedList.length}</div>
+            </div>
+          </div>
+
+          <!-- Charts Row -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-7 bg-white p-5 rounded-3xl border border-slate-200 shadow-sm">
+              <h4 class="text-sm font-bold text-slate-900 mb-4">เปรียบเทียบคะแนนเฉลี่ย Pretest vs Posttest รายห้องเรียน (ทั้งหมด ${allClassrooms.length} ห้อง)</h4>
+              <div class="h-72">
+                <canvas id="chart-bar-classrooms"></canvas>
+              </div>
+            </div>
+            <div class="lg:col-span-5 bg-white p-5 rounded-3xl border border-slate-200 shadow-sm">
+              <h4 class="text-sm font-bold text-slate-900 mb-4">สัดส่วนสถานะการเรียนรู้ (${state.adminClassFilter === 'ALL' ? 'ทุกห้อง' : escapeHtml(state.adminClassFilter)})</h4>
+              <div class="h-72 flex items-center justify-center">
+                <canvas id="chart-doughnut-status"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Classroom Summary Table -->
+          <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="p-5 border-b border-slate-100 flex items-center justify-between gap-2">
+              <h4 class="text-sm font-bold text-slate-900">ตารางสรุปผลการเรียนรายห้องเรียน (ครบทั้ง ${allClassrooms.length} ห้องเรียน)</h4>
+              <span class="text-xs font-semibold text-[#6D28D9] bg-purple-50 px-2.5 py-1 rounded-full">รวมทั้งหมด ${overallTotal} คน</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs sm:text-sm">
+                <thead class="bg-slate-50 text-slate-600 border-b border-slate-200">
+                  <tr>
+                    <th class="py-3 px-4 font-semibold">ห้องเรียน</th>
+                    <th class="py-3 px-4 font-semibold text-center">จำนวนนักเรียน</th>
+                    <th class="py-3 px-4 font-semibold text-center">เฉลี่ย Pretest</th>
+                    <th class="py-3 px-4 font-semibold text-center">เฉลี่ย Posttest</th>
+                    <th class="py-3 px-4 font-semibold text-center">ผ่านเกณฑ์ ≥ 80%</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  ${classStats.map((c) => `
+                    <tr class="hover:bg-slate-50/70">
+                      <td class="py-3 px-4 font-bold text-slate-800">${escapeHtml(c.classroom)}</td>
+                      <td class="py-3 px-4 text-center">${c.total} คน</td>
+                      <td class="py-3 px-4 text-center text-indigo-600 font-semibold">${c.avgPre} / 20</td>
+                      <td class="py-3 px-4 text-center text-[#6D28D9] font-semibold">${c.avgPost} / 20</td>
+                      <td class="py-3 px-4 text-center">
+                        <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold">${c.passCount} / ${c.total} คน</span>
+                      </td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+                <tfoot class="bg-purple-50/70 border-t-2 border-purple-200 font-bold text-slate-900">
+                  <tr>
+                    <td class="py-3 px-4 text-[#6D28D9]">รวมทุกห้องเรียน (${allClassrooms.length} ห้อง)</td>
+                    <td class="py-3 px-4 text-center">${overallTotal} คน</td>
+                    <td class="py-3 px-4 text-center text-indigo-700">${overallAvgPre} / 20</td>
+                    <td class="py-3 px-4 text-center text-[#6D28D9]">${overallAvgPost} / 20</td>
+                    <td class="py-3 px-4 text-center">
+                      <span class="px-2.5 py-1 rounded-full bg-emerald-600 text-white text-xs font-bold">${overallPassCount} / ${overallTotal} คน</span>
+                    </td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.querySelectorAll(".cls-filter-btn").forEach((btn) => {
+        btn.onclick = () => {
+          state.adminClassFilter = btn.dataset.cls;
+          destroyCharts();
+          renderApp();
+        };
+      });
+
+      document.getElementById("btn-export-csv").onclick = () => {
+        const headers = ["เลขประจำตัวนักเรียน", "ชื่อ-นามสกุล", "ห้องเรียน", "คะแนนก่อนเรียน", "บทเรียนที่เรียนแล้ว", "ผลงาน Workshop", "คะแนนหลังเรียน", "สถานะเกียรติบัตร"];
+        const rows = filtered.map((s) => [
+          s.studentId,
+          s.name,
+          s.classroom,
+          s.pretestScore ?? "-",
+          `${(s.completedLessons || []).length}/${state.lessons.length}`,
+          s.workshopSubmission && s.workshopSubmission.imageData ? "ส่งผลงานแล้ว" : "ยังไม่ส่ง",
+          s.posttestScore ?? "-",
+          s.posttestScore !== null && s.posttestScore >= CONFIG.passingScore ? "ผ่านเกณฑ์" : "ยังไม่ผ่าน"
+        ]);
+        const csvContent = "\uFEFF" + [headers, ...rows].map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+        const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `Report_Animation_${state.adminClassFilter}.csv`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("ส่งออกรายงานไฟล์ CSV เรียบร้อยแล้ว", "success");
+      };
+
+      destroyCharts();
+      const barCtx = document.getElementById("chart-bar-classrooms");
+      if (barCtx && window.Chart) {
+        state.charts.bar = new Chart(barCtx, {
+          type: "bar",
+          data: {
+            labels: classStats.map((c) => c.classroom),
+            datasets: [
+              {
+                label: "เฉลี่ยก่อนเรียน (Pretest)",
+                data: classStats.map((c) => c.avgPre),
+                backgroundColor: "#CBD5E1",
+                borderRadius: 8
+              },
+              {
+                label: "เฉลี่ยหลังเรียน (Posttest)",
+                data: classStats.map((c) => c.avgPost),
+                backgroundColor: "#6D28D9",
+                borderRadius: 8
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: { y: { beginAtZero: true, max: 20 } },
+            plugins: { legend: { position: "bottom" } }
+          }
+        });
+      }
+
+      const doughCtx = document.getElementById("chart-doughnut-status");
+      if (doughCtx && window.Chart) {
+        state.charts.doughnut = new Chart(doughCtx, {
+          type: "doughnut",
+          data: {
+            labels: ["ผ่านเกณฑ์ ≥ 80%", "ยังไม่ผ่านเกณฑ์", "กำลังศึกษา"],
+            datasets: [{
+              data: [passedList.length, failedList.length, inProgressCount],
+              backgroundColor: ["#10B981", "#F59E0B", "#8B5CF6"],
+              borderWidth: 0
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: "65%",
+            plugins: { legend: { position: "bottom" } }
+          }
+        });
+      }
+    }
+
+    function renderAdminLessons(container) {
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h3 class="text-base font-bold text-slate-900">รายการบทเรียนทั้งหมด (${state.lessons.length} หัวข้อ)</h3>
+            <button id="btn-add-lesson" class="px-4 py-2.5 rounded-xl bg-[#6D28D9] hover:bg-[#5B21B6] text-white text-xs sm:text-sm font-semibold shadow-sm transition inline-flex items-center gap-1.5">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              <span>เพิ่มบทเรียนใหม่</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${state.lessons.map((les) => `
+              <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between gap-4">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="px-2.5 py-0.5 rounded-full bg-purple-100 text-[#6D28D9] text-xs font-bold">${escapeHtml(les.badge)}</span>
+                    <span class="text-xs text-slate-400">ลำดับที่ ${les.order} • ${escapeHtml(les.duration || "15 นาที")}</span>
+                  </div>
+                  <h4 class="font-bold text-slate-900 text-sm sm:text-base">${escapeHtml(les.title)}</h4>
+                  <p class="text-xs text-slate-600 mt-1.5 line-clamp-2">${escapeHtml(les.summary)}</p>
+                </div>
+                <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
+                  <button data-edit-les="${les.id}" class="btn-edit-les px-3 py-1.5 rounded-lg bg-purple-50 hover:bg-[#6D28D9] text-[#6D28D9] hover:text-white text-xs font-semibold transition">แก้ไข</button>
+                  <button data-del-les="${les.id}" class="btn-del-les px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white text-xs font-semibold transition">ลบ</button>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+
+      document.getElementById("btn-add-lesson").onclick = () => openLessonModal(null);
+
+      document.querySelectorAll(".btn-edit-les").forEach((btn) => {
+        btn.onclick = () => {
+          const les = state.lessons.find((l) => l.id === btn.dataset.editLes);
+          if (les) openLessonModal(les);
+        };
+      });
+
+      document.querySelectorAll(".btn-del-les").forEach((btn) => {
+        btn.onclick = () => {
+          const les = state.lessons.find((l) => l.id === btn.dataset.delLes);
+          if (!les) return;
+          showConfirmModal({
+            title: "ยืนยันการลบบทเรียน",
+            message: `ต้องการลบบทเรียน "${les.title}" ใช่หรือไม่?`,
+            confirmText: "ลบบทเรียน",
+            confirmColor: "bg-rose-600 hover:bg-rose-700",
+            onConfirm: () => {
+              deleteLessonRecord(les.id);
+              showToast("ลบบทเรียนเรียบร้อยแล้ว", "info");
+              renderApp();
+            }
+          });
+        };
+      });
+    }
+
+    function openLessonModal(existing) {
+      const isEdit = Boolean(existing);
+      const nextOrder = state.lessons.length ? Math.max(...state.lessons.map((l) => l.order || 0)) + 1 : 1;
+      const firstSec = existing && existing.sections && existing.sections[0] ? existing.sections[0] : { heading: "", body: "" };
+
+      openModal(`
+        <div class="p-6">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-lg font-bold text-slate-900">${isEdit ? "แก้ไขเนื้อหาบทเรียน" : "เพิ่มบทเรียนใหม่"}</h3>
+            <button type="button" id="close-les-modal" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500"><i data-lucide="x" class="w-5 h-5"></i></button>
+          </div>
+          <form id="form-lesson" class="space-y-3.5">
+            <div class="grid grid-cols-3 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">ป้ายบทที่</label>
+                <input type="text" id="les-badge" required value="${escapeHtml(isEdit ? existing.badge : 'บทที่ ' + nextOrder)}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-[#6D28D9]" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">ลำดับ</label>
+                <input type="number" id="les-order" required min="1" value="${isEdit ? existing.order : nextOrder}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-[#6D28D9]" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">เวลาเรียน</label>
+                <input type="text" id="les-duration" required value="${escapeHtml(isEdit ? (existing.duration || '15 นาที') : '15 นาที')}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-[#6D28D9]" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">ชื่อหัวข้อบทเรียน</label>
+              <input type="text" id="les-title" required value="${escapeHtml(isEdit ? existing.title : '')}" placeholder="เช่น เทคนิคการจัดแสงในงาน 3D Animation" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-[#6D28D9]" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">คำอธิบายสรุป</label>
+              <textarea id="les-summary" rows="2" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-[#6D28D9]">${escapeHtml(isEdit ? existing.summary : '')}</textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">หัวข้อย่อยหลัก</label>
+              <input type="text" id="les-sec-head" required value="${escapeHtml(firstSec.heading || 'เนื้อหาสำคัญ')}" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-[#6D28D9]" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">รายละเอียดเนื้อหาบทเรียน</label>
+              <textarea id="les-sec-body" rows="4" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-[#6D28D9]">${escapeHtml(firstSec.body)}</textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">สรุปหัวใจสำคัญ (Key Takeaway)</label>
+              <input type="text" id="les-takeaway" value="${escapeHtml(isEdit ? (existing.keyTakeaway || '') : '')}" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-[#6D28D9]" />
+            </div>
+            <div class="flex justify-end gap-2 pt-3">
+              <button type="button" id="cancel-les-modal" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold">ยกเลิก</button>
+              <button type="submit" class="px-5 py-2 rounded-xl bg-[#6D28D9] hover:bg-[#5B21B6] text-white text-sm font-semibold shadow-sm">บันทึกบทเรียน</button>
+            </div>
+          </form>
+        </div>
+      `);
+
+      document.getElementById("close-les-modal").onclick = closeModal;
+      document.getElementById("cancel-les-modal").onclick = closeModal;
+      document.getElementById("form-lesson").onsubmit = (e) => {
+        e.preventDefault();
+        const sections = isEdit && existing.sections && existing.sections.length > 1
+          ? [
+              { heading: document.getElementById("les-sec-head").value.trim(), body: document.getElementById("les-sec-body").value.trim() },
+              ...existing.sections.slice(1)
+            ]
+          : [{ heading: document.getElementById("les-sec-head").value.trim(), body: document.getElementById("les-sec-body").value.trim() }];
+
+        const lessonObj = {
+          id: isEdit ? existing.id : "lesson-" + Date.now(),
+          order: Number(document.getElementById("les-order").value) || nextOrder,
+          badge: document.getElementById("les-badge").value.trim(),
+          duration: document.getElementById("les-duration").value.trim(),
+          title: document.getElementById("les-title").value.trim(),
+          summary: document.getElementById("les-summary").value.trim(),
+          sections,
+          keyTakeaway: document.getElementById("les-takeaway").value.trim(),
+          interactiveType: isEdit ? (existing.interactiveType || "none") : "none"
+        };
+
+        saveLessonRecord(lessonObj);
+        closeModal();
+        showToast(isEdit ? "อัปเดตบทเรียนเรียบร้อยแล้ว" : "เพิ่มบทเรียนใหม่เรียบร้อยแล้ว", "success");
+        renderApp();
+      };
+    }
+
+    function renderAdminStudents(container) {
+      const q = state.adminStudentSearch.toLowerCase();
+      const list = state.students.filter((s) =>
+        String(s.studentId || "").toLowerCase().includes(q) ||
+        String(s.name || "").toLowerCase().includes(q) ||
+        String(s.classroom || "").toLowerCase().includes(q)
+      );
+
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="relative flex-1 max-w-sm">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input type="text" id="stu-search-input" value="${escapeHtml(state.adminStudentSearch)}" placeholder="ค้นหาเลขประจำตัว, ชื่อ หรือห้องเรียน..." class="w-full pl-10 pr-4 py-2 rounded-xl border border-slate-300 bg-white text-sm outline-none focus:border-[#6D28D9]" />
+            </div>
+            <button id="btn-add-student" class="px-4 py-2.5 rounded-xl bg-[#6D28D9] hover:bg-[#5B21B6] text-white text-xs sm:text-sm font-semibold shadow-sm transition inline-flex items-center justify-center gap-1.5">
+              <i data-lucide="user-plus" class="w-4 h-4"></i>
+              <span>เพิ่มนักเรียนใหม่</span>
+            </button>
+          </div>
+
+          <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs sm:text-sm">
+                <thead class="bg-slate-50 text-slate-600 border-b border-slate-200">
+                  <tr>
+                    <th class="py-3 px-4 font-semibold">รหัสนักเรียน (PK)</th>
+                    <th class="py-3 px-4 font-semibold">ชื่อ - นามสกุล</th>
+                    <th class="py-3 px-4 font-semibold">ห้อง</th>
+                    <th class="py-3 px-4 font-semibold text-center">Pretest</th>
+                    <th class="py-3 px-4 font-semibold text-center">บทเรียน</th>
+                    <th class="py-3 px-4 font-semibold text-center">งาน Workshop</th>
+                    <th class="py-3 px-4 font-semibold text-center">Posttest</th>
+                    <th class="py-3 px-4 font-semibold text-right">จัดการ</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  ${list.map((s) => {
+                    const passed = s.posttestScore !== null && s.posttestScore >= CONFIG.passingScore;
+                    const doneLes = (s.completedLessons || []).filter((id) => state.lessons.some((l) => l.id === id)).length;
+                    const hasWork = Boolean(s.workshopSubmission && s.workshopSubmission.imageData);
+                    return `
+                      <tr class="hover:bg-slate-50/70">
+                        <td class="py-3 px-4 font-mono font-bold text-[#6D28D9]">${escapeHtml(s.studentId)}</td>
+                        <td class="py-3 px-4 font-semibold text-slate-800">${escapeHtml(s.name)}</td>
+                        <td class="py-3 px-4">${escapeHtml(s.classroom)}</td>
+                        <td class="py-3 px-4 text-center">${s.pretestScore !== null ? s.pretestScore + "/20" : "-"}</td>
+                        <td class="py-3 px-4 text-center">${doneLes}/${state.lessons.length}</td>
+                        <td class="py-3 px-4 text-center">
+                          ${hasWork
+                            ? `<button type="button" data-view-work="${escapeHtml(s.studentId)}" class="btn-view-work px-2.5 py-1 rounded-full bg-purple-100 hover:bg-[#6D28D9] text-[#6D28D9] hover:text-white text-xs font-semibold transition inline-flex items-center gap-1"><i data-lucide="image" class="w-3 h-3"></i><span>ดูผลงาน</span></button>`
+                            : `<span class="text-xs text-slate-400">ยังไม่ส่ง</span>`}
+                        </td>
+                        <td class="py-3 px-4 text-center">
+                          ${s.posttestScore !== null
+                            ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${passed ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">${s.posttestScore}/20</span>`
+                            : "-"}
+                        </td>
+                        <td class="py-3 px-4 text-right whitespace-nowrap">
+                          <button type="button" data-edit-stu="${escapeHtml(s.studentId)}" class="btn-edit-stu px-2.5 py-1.5 rounded-lg bg-purple-50 hover:bg-[#6D28D9] text-[#6D28D9] hover:text-white text-xs font-semibold transition mr-1">แก้ไข</button>
+                          <button type="button" data-reset-stu="${escapeHtml(s.studentId)}" class="btn-reset-stu px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-500 text-amber-700 hover:text-white text-xs font-semibold transition mr-1">รีเซ็ตสอบ</button>
+                          <button type="button" data-del-stu="${escapeHtml(s.studentId)}" class="btn-del-stu px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white text-xs font-semibold transition">ลบ</button>
+                        </td>
+                      </tr>
+                    `;
+                  }).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const searchEl = document.getElementById("stu-search-input");
+      if (searchEl) {
+        searchEl.oninput = (e) => {
+          state.adminStudentSearch = e.target.value;
+          renderAdminStudents(container);
+          const refocused = document.getElementById("stu-search-input");
+          if (refocused) {
+            refocused.focus();
+            refocused.setSelectionRange(refocused.value.length, refocused.value.length);
+          }
+          if (window.lucide) lucide.createIcons();
+        };
+      }
+
+      document.getElementById("btn-add-student").onclick = () => openAddStudentModal();
+
+      document.querySelectorAll(".btn-view-work").forEach((btn) => {
+        btn.onclick = () => {
+          const stu = state.students.find((s) => s.studentId === btn.dataset.viewWork);
+          if (stu && stu.workshopSubmission) openWorkshopPreviewModal(stu);
+        };
+      });
+
+      document.querySelectorAll(".btn-edit-stu").forEach((btn) => {
+        btn.onclick = () => {
+          const stu = state.students.find((s) => s.studentId === btn.dataset.editStu);
+          if (stu) openEditStudentModal(stu);
+        };
+      });
+
+      document.querySelectorAll(".btn-reset-stu").forEach((btn) => {
+        btn.onclick = () => {
+          const stu = state.students.find((s) => s.studentId === btn.dataset.resetStu);
+          if (!stu) return;
+          showConfirmModal({
+            title: "ยืนยันการรีเซ็ตคะแนนสอบ",
+            message: `ต้องการรีเซ็ตคะแนน Pretest, Posttest, บทเรียน และผลงาน Workshop ของ ${stu.name} ใช่หรือไม่?`,
+            confirmText: "รีเซ็ตข้อมูล",
+            confirmColor: "bg-amber-500 hover:bg-amber-600",
+            onConfirm: () => {
+              saveStudentRecord({
+                ...stu,
+                pretestScore: null,
+                posttestScore: null,
+                completedLessons: [],
+                workshopSubmission: null,
+                passedDate: null
+              });
+              showToast(`รีเซ็ตผลการเรียนของ ${stu.name} เรียบร้อยแล้ว`, "info");
+              renderApp();
+            }
+          });
+        };
+      });
+
+      document.querySelectorAll(".btn-del-stu").forEach((btn) => {
+        btn.onclick = () => {
+          const stu = state.students.find((s) => s.studentId === btn.dataset.delStu);
+          if (!stu) return;
+          showConfirmModal({
+            title: "ยืนยันการลบข้อมูลนักเรียน",
+            message: `ต้องการลบข้อมูลของ ${stu.name} (รหัส ${stu.studentId}) ออกจากระบบอย่างถาวรใช่หรือไม่?`,
+            confirmText: "ลบข้อมูล",
+            confirmColor: "bg-rose-600 hover:bg-rose-700",
+            onConfirm: () => {
+              deleteStudentRecord(stu.studentId);
+              showToast(`ลบข้อมูล ${stu.name} เรียบร้อยแล้ว`, "info");
+              renderApp();
+            }
+          });
+        };
+      });
+    }
+
+    function openAddStudentModal() {
+      const classroomSuggestions = getAllClassrooms().filter((c) => c !== "ไม่ระบุห้อง");
+      openModal(`
+        <div class="p-6">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-lg font-bold text-slate-900">เพิ่มข้อมูลนักเรียนใหม่</h3>
+            <button type="button" id="close-add-stu-modal" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500"><i data-lucide="x" class="w-5 h-5"></i></button>
+          </div>
+          <form id="form-add-stu" class="space-y-3.5">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">เลขประจำตัวนักเรียน (Primary Key)</label>
+              <input type="text" id="add-stu-id" required placeholder="เช่น 67008" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-mono outline-none focus:border-[#6D28D9]" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">ชื่อ - นามสกุล</label>
+              <input type="text" id="add-stu-name" required placeholder="เช่น ด.ช.สมชาย ใจดี" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-[#6D28D9]" />
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">ห้องเรียน (เลือกหรือพิมพ์เพิ่มได้)</label>
+                <input type="text" id="add-stu-class" list="add-stu-class-list" required value="${escapeHtml(classroomSuggestions[0] || 'ม.3/1')}" placeholder="เช่น ม.3/1" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white outline-none focus:border-[#6D28D9]" />
+                <datalist id="add-stu-class-list">
+                  ${classroomSuggestions.map((c) => `<option value="${escapeHtml(c)}"></option>`).join("")}
+                </datalist>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">รหัสผ่าน</label>
+                <input type="text" id="add-stu-pass" required value="1234" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-[#6D28D9]" />
+              </div>
+            </div>
+            <div class="flex justify-end gap-2 pt-3">
+              <button type="button" id="cancel-add-stu-modal" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold">ยกเลิก</button>
+              <button type="submit" class="px-5 py-2 rounded-xl bg-[#6D28D9] hover:bg-[#5B21B6] text-white text-sm font-semibold shadow-sm">เพิ่มนักเรียน</button>
+            </div>
+          </form>
+        </div>
+      `);
+
+      document.getElementById("close-add-stu-modal").onclick = closeModal;
+      document.getElementById("cancel-add-stu-modal").onclick = closeModal;
+      document.getElementById("form-add-stu").onsubmit = (e) => {
+        e.preventDefault();
+        const studentId = document.getElementById("add-stu-id").value.trim();
+        if (state.students.some((s) => s.studentId === studentId)) {
+          showToast(`เลขประจำตัวนักเรียน ${studentId} มีอยู่ในระบบแล้ว`, "error");
+          return;
+        }
+        saveStudentRecord({
+          studentId,
+          name: document.getElementById("add-stu-name").value.trim(),
+          classroom: document.getElementById("add-stu-class").value.trim(),
+          password: document.getElementById("add-stu-pass").value.trim(),
+          pretestScore: null,
+          posttestScore: null,
+          completedLessons: [],
+          workshopSubmission: null,
+          passedDate: null
+        });
+        closeModal();
+        showToast(`เพิ่มนักเรียนรหัส ${studentId} เรียบร้อยแล้ว`, "success");
+        renderApp();
+      };
+    }
+
+    function openWorkshopPreviewModal(stu) {
+      const sub = stu.workshopSubmission;
+      openModal(`
+        <div class="p-6 space-y-4">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-xs font-semibold text-[#6D28D9] bg-purple-50 px-2.5 py-0.5 rounded-full">
+                ${escapeHtml(stu.classroom)} • รหัส ${escapeHtml(stu.studentId)}
+              </span>
+              <h3 class="text-lg font-bold text-slate-900 mt-1">ผลงาน Workshop ของ ${escapeHtml(stu.name)}</h3>
+            </div>
+            <button type="button" id="close-work-modal" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500"><i data-lucide="x" class="w-5 h-5"></i></button>
+          </div>
+
+          <div class="rounded-2xl overflow-hidden border border-slate-200 bg-slate-900">
+            <img src="${sub.imageData}" alt="${escapeHtml(sub.title)}" onerror="this.src='https://placehold.co/800x450/6D28D9/FFFFFF?text=Workshop+Image'" class="w-full max-h-72 object-contain mx-auto" />
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 text-xs sm:text-sm">
+            <div><strong class="text-slate-700">ชื่อผลงาน:</strong> <span class="text-slate-900">${escapeHtml(sub.title || "-")}</span></div>
+            <div><strong class="text-slate-700">คำสั่ง Prompt / แนวคิด:</strong> <span class="text-slate-600">${escapeHtml(sub.promptNote || "-")}</span></div>
+            <div><strong class="text-slate-700">วันที่ส่งงาน:</strong> <span class="text-slate-500">${escapeHtml(sub.submittedAt || "-")}</span></div>
+          </div>
+
+          <div class="flex justify-end">
+            <button type="button" id="ok-work-modal" class="px-5 py-2 rounded-xl bg-[#6D28D9] hover:bg-[#5B21B6] text-white text-sm font-semibold">ปิดหน้าต่าง</button>
+          </div>
+        </div>
+      `);
+      document.getElementById("close-work-modal").onclick = closeModal;
+      document.getElementById("ok-work-modal").onclick = closeModal;
+    }
+
+    function openEditStudentModal(stu) {
+      const classroomSuggestions = getAllClassrooms().filter((c) => c !== "ไม่ระบุห้อง");
+      openModal(`
+        <div class="p-6">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-lg font-bold text-slate-900">แก้ไขข้อมูลนักเรียน (${escapeHtml(stu.studentId)})</h3>
+            <button type="button" id="close-edit-stu-modal" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500"><i data-lucide="x" class="w-5 h-5"></i></button>
+          </div>
+          <form id="form-edit-stu" class="space-y-3.5">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">เลขประจำตัวนักเรียน (Primary Key — ไม่สามารถแก้ไขได้)</label>
+              <input type="text" value="${escapeHtml(stu.studentId)}" disabled class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-100 text-slate-500 text-sm font-mono" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">ชื่อ - นามสกุล</label>
+              <input type="text" id="edit-stu-name" required value="${escapeHtml(stu.name)}" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-[#6D28D9]" />
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">ห้องเรียน (เลือกหรือพิมพ์เพิ่มได้)</label>
+                <input type="text" id="edit-stu-class" list="edit-stu-class-list" required value="${escapeHtml(stu.classroom)}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white outline-none focus:border-[#6D28D9]" />
+                <datalist id="edit-stu-class-list">
+                  ${classroomSuggestions.map((c) => `<option value="${escapeHtml(c)}"></option>`).join("")}
+                </datalist>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">รหัสผ่าน</label>
+                <input type="text" id="edit-stu-pass" required value="${escapeHtml(stu.password)}" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-[#6D28D9]" />
+              </div>
+            </div>
+            <div class="flex justify-end gap-2 pt-3">
+              <button type="button" id="cancel-edit-stu-modal" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold">ยกเลิก</button>
+              <button type="submit" class="px-5 py-2 rounded-xl bg-[#6D28D9] hover:bg-[#5B21B6] text-white text-sm font-semibold shadow-sm">บันทึกการแก้ไข</button>
+            </div>
+          </form>
+        </div>
+      `);
+
+      document.getElementById("close-edit-stu-modal").onclick = closeModal;
+      document.getElementById("cancel-edit-stu-modal").onclick = closeModal;
+      document.getElementById("form-edit-stu").onsubmit = (e) => {
+        e.preventDefault();
+        const updated = {
+          ...stu,
+          name: document.getElementById("edit-stu-name").value.trim(),
+          classroom: document.getElementById("edit-stu-class").value.trim(),
+          password: document.getElementById("edit-stu-pass").value.trim(),
+        };
+        saveStudentRecord(updated);
+        closeModal();
+        showToast(`อัปเดตข้อมูล ${updated.name} เรียบร้อยแล้ว`, "success");
+        renderApp();
+      };
+    }
+
+    // =========================================================================
+    // 14B. ADMIN GOOGLE SHEETS INTEGRATION SETTINGS
+    // =========================================================================
+    function renderAdminSheetsSettings(container) {
+      const isConnected = Boolean(state.gsheetUrl);
+      const baseUrl = window.location.href.split("?")[0];
+      const shareableUrl = isConnected ? `${baseUrl}?api=${encodeURIComponent(state.gsheetUrl)}` : "";
+
+      container.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Left: Connection Form -->
+          <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-5">
+            <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-4">
+              <div>
+                <span class="px-3 py-1 rounded-full text-xs font-bold ${isConnected ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'}">
+                  ${isConnected ? '● เชื่อมต่อ Google Sheets แล้ว' : '○ ยังไม่ได้เชื่อมต่อ (กำลังใช้ localStorage)'}
+                </span>
+                <h3 class="text-lg font-bold text-slate-900 mt-2">ตั้งค่าเชื่อมต่อฐานข้อมูล Google Sheets</h3>
+                <p class="text-xs text-slate-500 mt-0.5">
+                  เมื่อเชื่อมต่อแล้ว คะแนนสอบและรูปภาพผลงาน Workshop ของนักเรียนทุกคนจะถูกส่งมารวมที่หน้า Admin ของคุณครูทันที
+                </p>
+              </div>
+            </div>
+
+            <form id="gsheet-config-form" class="space-y-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5">URL ของ Google Apps Script Web App (ลงท้ายด้วย /exec)</label>
+                <input type="url" id="gsheet-url-input" value="${escapeHtml(state.gsheetUrl)}" placeholder="https://script.google.com/macros/s/AKfycb.../exec" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-mono outline-none focus:border-[#6D28D9] focus:ring-2 focus:ring-[#8B5CF6]/20" />
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2.5">
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#6D28D9] hover:bg-[#5B21B6] text-white text-xs sm:text-sm font-semibold shadow-sm transition inline-flex items-center gap-1.5">
+                  <i data-lucide="plug-zap" class="w-4 h-4"></i>
+                  <span>บันทึกและทดสอบการเชื่อมต่อ</span>
+                </button>
+
+                ${isConnected ? `
+                  <button type="button" id="btn-push-all-sheets" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition inline-flex items-center gap-1.5">
+                    <i data-lucide="cloud-upload" class="w-4 h-4"></i>
+                    <span>อัปโหลดข้อมูลทั้งหมดขึ้น Sheets</span>
+                  </button>
+                  <button type="button" id="btn-disconnect-sheets" class="px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white text-xs sm:text-sm font-semibold transition">
+                    ยกเลิกการเชื่อมต่อ
+                  </button>
+                ` : ''}
+              </div>
+            </form>
+
+            ${isConnected ? `
+              <div class="p-4 rounded-2xl bg-purple-50/80 border border-purple-200 space-y-2.5">
+                <h4 class="text-xs sm:text-sm font-bold text-[#6D28D9] flex items-center gap-1.5">
+                  <i data-lucide="share-2" class="w-4 h-4"></i>
+                  <span>ลิงก์เข้าเรียนสำหรับส่งให้นักเรียน (เชื่อมต่อ Google Sheets อัตโนมัติ)</span>
+                </h4>
+                <p class="text-xs text-slate-600">
+                  คัดลอกลิงก์ด้านล่างนี้ส่งเข้ากลุ่ม LINE หรือ Google Classroom นักเรียนทุกคนที่เปิดลิงก์นี้จะส่งคะแนนและภาพผลงานเข้าสู่ Google Sheets ของคุณครูโดยอัตโนมัติ (หรือนำ URL ด้านบนไปใส่ในตัวแปร <code class="bg-white px-1 rounded">CONFIG.googleSheetApiUrl</code> ในไฟล์ <code class="bg-white px-1 rounded">index.html</code>)
+                </p>
+                <div class="flex items-center gap-2">
+                  <input type="text" readonly value="${escapeHtml(shareableUrl)}" class="flex-1 px-3 py-2 rounded-xl bg-white border border-purple-200 text-xs font-mono text-slate-700" />
+                  <button type="button" id="btn-copy-share-link" class="px-4 py-2 rounded-xl bg-[#6D28D9] hover:bg-[#5B21B6] text-white text-xs font-semibold shrink-0 transition inline-flex items-center gap-1.5">
+                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                    <span>คัดลอกลิงก์</span>
+                  </button>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+
+          <!-- Right: 4-Step Setup Instructions -->
+          <div class="lg:col-span-5 bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-4">
+            <h4 class="text-base font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="help-circle" class="w-5 h-5 text-[#6D28D9]"></i>
+              <span>ขั้นตอนสร้าง Google Sheets (ทำครั้งเดียว)</span>
+            </h4>
+            <ol class="space-y-3 text-xs sm:text-sm text-slate-600 list-decimal list-inside">
+              <li>เปิด <a href="https://sheets.new" target="_blank" rel="noopener" class="text-[#6D28D9] font-semibold underline">Google Sheets</a> สร้างไฟล์ใหม่ ตั้งชื่อ เช่น <strong>ฐานข้อมูล_สร้างสรรค์สื่อ_Animation</strong></li>
+              <li>ไปที่เมนูด้านบนเลือก <strong>ส่วนขยาย (Extensions) &gt; Apps Script</strong></li>
+              <li>ลบโค้ดเดิมทั้งหมด แล้วคัดลอกโค้ดจากไฟล์ <strong><code>Code.gs</code></strong> มาวางแทนที่ กดบันทึก</li>
+              <li>กดปุ่มสีน้ำเงิน <strong>ทำให้ใช้งานได้ (Deploy) &gt; การทำให้ใช้งานได้รายการใหม่</strong> เลือกประเภท <strong>เว็บแอป (Web app)</strong> ตั้งค่าผู้มีสิทธิ์เข้าถึงเป็น <strong>ทุกคน (Anyone)</strong> แล้วคัดลอก URL มาวางทางซ้ายมือ</li>
+            </ol>
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-600">
+              <strong>หมายเหตุ:</strong> ระบบจะสร้างแท็บ <code>Students</code> และ <code>Lessons</code> ใน Google Sheets ให้คุณครูโดยอัตโนมัติทันทีที่เชื่อมต่อสำเร็จครับ
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("gsheet-config-form").onsubmit = async (e) => {
+        e.preventDefault();
+        const inputUrl = document.getElementById("gsheet-url-input").value.trim();
+        if (!inputUrl) {
+          showToast("กรุณาวาง URL ของ Google Apps Script Web App", "warning");
+          return;
+        }
+        if (!inputUrl.startsWith("https://script.google.com/")) {
+          showToast("URL ต้องขึ้นต้นด้วย https://script.google.com/macros/s/...", "error");
+          return;
+        }
+        localStorage.setItem(LOCAL_KEYS.apiUrl, inputUrl);
+        state.gsheetUrl = inputUrl;
+        const ok = await syncFromGoogleSheets(false);
+        if (ok) {
+          renderApp();
+        }
+      };
+
+      const pushBtn = document.getElementById("btn-push-all-sheets");
+      if (pushBtn) {
+        pushBtn.onclick = async () => {
+          await pushAllToGoogleSheets(false);
+        };
+      }
+
+      const disconnectBtn = document.getElementById("btn-disconnect-sheets");
+      if (disconnectBtn) {
+        disconnectBtn.onclick = () => {
+          localStorage.removeItem(LOCAL_KEYS.apiUrl);
+          state.gsheetUrl = "";
+          state.lastSyncedAt = null;
+          updateConnectionBadge();
+          showToast("ยกเลิกการเชื่อมต่อ Google Sheets แล้ว (สลับกลับไปใช้ localStorage)", "info");
+          renderApp();
+        };
+      }
+
+      const copyShareBtn = document.getElementById("btn-copy-share-link");
+      if (copyShareBtn) {
+        copyShareBtn.onclick = () => {
+          copyTextToClipboard(shareableUrl, "คัดลอกลิงก์เข้าเรียนสำหรับส่งให้นักเรียนเรียบร้อยแล้ว!");
+        };
+      }
+    }
+
+    // =========================================================================
+    // 15. BOOTSTRAP APPLICATION
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", async () => {
+      loadFromLocalStorage();
+      persistToLocalStorage();
+      resolveGoogleSheetUrl();
+      updateConnectionBadge();
+      renderApp();
+
+      if (state.gsheetUrl) {
+        const synced = await syncFromGoogleSheets(true);
+        if (synced) {
+          renderApp();
+        }
+      }
+    });
+  </script>
+</body>
+</html>
